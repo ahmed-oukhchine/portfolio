@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "title": "Ahmed Oukhchine — Cybersecurity & Network Supervision",
+    "description": "Portfolio of Ahmed Oukhchine, a cybersecurity student and SOC analyst focused on network supervision, security operations and reliable software."
+  },
+  "common": {
+    "brandName": "Ahmed Oukhchine",
+    "brandRole": "Cybersecurity & Network Supervision",
+    "language": "Language",
+    "languageCodes": {
+      "en": "EN",
+      "fr": "FR"
+    },
+    "english": "English",
+    "french": "French",
+    "switchTo": "Switch language to {{language}}",
+    "skipToContent": "Skip to main content"
+  },
+  "foundation": {
+    "eyebrow": "Phase 1 · Foundation",
+    "title": "Development environment initialized",
+    "intro": "The React, Vite, Tailwind CSS, Framer Motion and bilingual foundations are in place. The navigation and hero section arrive in Phase 2A.",
+    "primaryAction": "Primary action preview",
+    "secondaryAction": "Secondary action preview",
+    "previewNote": "This temporary preview validates the design tokens and reusable components. It is not the final homepage.",
+    "statusTitle": "Foundation checks",
+    "statusItems": {
+      "stack": "React + Vite + Tailwind CSS",
+      "motion": "Framer Motion with reduced-motion support",
+      "i18n": "English and French translations",
+      "responsive": "Mobile, tablet and desktop layouts"
+    },
+    "sections": {
+      "palette": {
+        "title": "Color tokens",
+        "description": "A dark operational canvas with a cyan signal color, violet depth and clear semantic states."
+      },
+      "typography": {
+        "title": "Typography",
+        "description": "Space Grotesk gives headings a technical edge; Inter keeps long-form reading calm and legible.",
+        "displayLabel": "Display · Space Grotesk",
+        "displaySample": "Network clarity, engineered.",
+        "bodyLabel": "Body · Inter",
+        "bodySample": "Monitoring, security and software engineering are presented through a precise, readable interface built for recruiters and technical teams."
+      },
+      "components": {
+        "title": "Reusable components",
+        "description": "Buttons, badges, containers and reveal animations share the same tokens and accessibility rules.",
+        "badge": "Systems online",
+        "cardTitle": "Built for consistency",
+        "cardBody": "Every visible string comes from the translation files. The language toggle updates the document language and persists the visitor's choice."
+      }
+    },
+    "paletteLabels": {
+      "canvas": "Canvas",
+      "panel": "Panel",
+      "line": "Line",
+      "ink": "Ink",
+      "muted": "Muted",
+      "primary": "Signal",
+      "secondary": "Depth",
+      "success": "Success",
+      "warning": "Warning",
+      "danger": "Alert"
+    },
+    "note": "Temporary Phase 1 preview — the real navigation, hero and sections are built in the next phases.",
+    "phaseBadge": "Environment ready"
+  }
+}

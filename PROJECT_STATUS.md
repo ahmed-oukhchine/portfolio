@@ -1,0 +1,306 @@
+# PROJECT STATUS — Ahmed Oukhchine Portfolio
+
+Last updated: 15 November 2026
+
+**Current phase:** Phase 2A — Visual Foundation, Navigation & Hero Layout (in progress)
+**Next phase:** Phase 2B — Hero Animations & Visual Effects (not started)
+**Git:** Local repository initialized on branch `main`. Phase 1 is approved and will be committed as the first checkpoint.
+
+---
+
+## Phase tracker
+
+| Phase | Status | Notes |
+| --- | --- | --- |
+| 0 — Project Analysis & Planning | Analysis completed; design direction approved | The instruction to continue to Phase 2 is treated as approval of the Phase 0 direction. ArtCraft visual reference is still missing. |
+| 1 — Project Initialization | Approved | Environment, tokens, i18n, reusable components and temporary preview verified. |
+| 2A — Visual Foundation, Navigation & Hero | In progress | Navigation, hero layout, responsive behavior and placeholder anchors. |
+| 2B — Hero Animations & Visual Effects | Not started | Blocked by Phase 2A approval. |
+| 3–11 | Not started | Follow the agreed roadmap. |
+
+---
+
+## Phase 0 — Analysis & planning
+
+### Existing project state
+
+- The project folder contained only the CV PDF: `Ahmed_Oukhchine_SOC_N1_CV.pdf`.
+- There was no `package.json`, source code, build configuration or project-level Git repository.
+- The home directory (`C:\Users\HP`) contains an unrelated, empty Git repository. The portfolio now has its own local repository at the project root.
+- The CV was moved to `reference/Ahmed_Oukhchine_SOC_N1_CV.pdf` and `reference/` is excluded from Git because it may contain personal data.
+
+### CV content extracted
+
+- **Name:** Ahmed Oukhchine
+- **Positioning:** SOC Analyst N1 / Cybersecurity
+- **Location:** Nador, Morocco
+- **Email:** `ahmed.oukhchine1@gmail.com` — the PDF CV spells it `ahmed.oukchine1@gmail.com`, but the professional banner in the parent folder uses the `oukhchine` spelling, consistent with the name and GitHub handle. Please confirm before Phase 7.
+- **Phone:** +212 695 244 519 (public display to confirm)
+- **GitHub:** github.com/ahmed-oukhchine
+- **Technical skills:** ICMP, SNMP, network availability monitoring, network topology, Kali Linux, Nmap, Metasploit, Wireshark, OWASP ZAP, JavaScript, Python, Java, PHP, React.js, Node.js, Express.js, Laravel, Git/GitHub, Docker, Postman, Windows Server, Linux
+- **Experience:** SIREN network supervision project (2 months); Web Developer Intern at Marchica Lagoon Development Agency (1 month)
+- **Projects:** SIREN, Digital Banking Platform, Odoo Real-Time Invoice Integrity Module, plus additional academic projects
+- **Education:** DUT Software Engineering and Cybersecurity, EST Nador, 2024–2026; Baccalaureate Physical Sciences and Chemistry, 2024
+- **Strengths:** Autonomy, critical thinking, teamwork, adaptability
+- **Languages:** Arabic (native), English (good), French (intermediate)
+- **CV objective:** Mentions an entry-level SOC Analyst N1 position at TED Concept. Confirm whether this employer-specific objective should appear on the public portfolio or be generalized.
+
+### ArtCraft reference
+
+The ArtCraft screenshot was **not found** in the project folder or in the common Downloads/Pictures locations. The design direction below is therefore based on the written brief (dark futuristic, cybersecurity, network monitoring, creative technology). Once the screenshot is supplied, the visual details can be compared and the design can be adjusted before the design lock.
+
+### Additional reference material found (not explicitly supplied)
+
+While inspecting the parent `insertion/` folder, I found:
+
+- `Ahmed Oukhchine - SOC Analyst N1 Portfolio.pptx` — a 4-slide portfolio deck. It confirms the 2024–2026 DUT path, the 1-month Marchica internship, the 2-month SIREN capstone with the Province of Nador, the SOC Analyst N1 / TED Concept objective, and the project summaries. It does not contain the ArtCraft screenshot.
+- `Completed files of 2025 2026/Professionnel/imagge.png` — a professional headshot.
+- `Completed files of 2025 2026/Professionnel/Votre texte de paragraphe.png` — a portfolio banner using `ahmed.oukhchine1@gmail.com`.
+- `questions.docx` — appears to contain coursework questions, not a project brief.
+
+These are reference-only and are not copied into the repository. Please confirm whether the headshot and the PPTX content should be used in later phases.
+
+### Proposed architecture
+
+- Single-page React application for the main portfolio sections.
+- Project case-study views will use client-side routing (React Router, planned for Phase 5A when the detail views are built). It is intentionally not installed yet, to avoid unnecessary dependencies in Phase 1.
+- Content separated from presentation:
+  - translation files for copy;
+  - structured data files for projects, skills, experience and education (to be added in their phases);
+  - reusable UI components for presentation.
+- Static deployment target (for example Vercel, Netlify or GitHub Pages) in Phase 11.
+- No backend. The contact form will use Formspree (or an approved equivalent) only after you provide the endpoint.
+
+### Proposed folder structure
+
+```text
+src/
+├─ components/
+│  ├─ brand/
+│  ├─ i18n/
+│  ├─ layout/
+│  ├─ ui/
+│  ├─ hero/          (Phase 2A–2B)
+│  ├─ about/         (Phase 3)
+│  ├─ skills/        (Phase 4)
+│  ├─ projects/      (Phase 5A–5B)
+│  ├─ experience/    (Phase 6)
+│  └─ contact/       (Phase 7)
+├─ data/             (structured project/skill content — later phases)
+├─ hooks/
+├─ i18n/
+│  └─ locales/
+├─ pages/
+├─ styles/
+└─ utils/
+```
+
+### Design system proposal
+
+**Direction:** “Operations console meets editorial portfolio.” Dark, calm, precise; cyan signal accents; violet depth; restrained glow; technical mono details used sparingly.
+
+**Color tokens**
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Canvas | `#05080F` | Page background |
+| Canvas soft | `#070D19` | Subtle panels |
+| Panel | `#0B1424` | Cards and surfaces |
+| Panel raised | `#101C31` | Hover / elevated surfaces |
+| Line | `#1B2A44` | Borders and dividers |
+| Ink | `#E8EFFF` | Primary text |
+| Muted | `#94A6C6` | Secondary text |
+| Signal (primary) | `#22D3EE` | CTAs, active states, network highlights |
+| Primary strong | `#06B6D4` | Primary hover |
+| Depth (secondary) | `#8B5CF6` | Orbital accents, gradients |
+| Success | `#34D399` | Healthy / online states |
+| Warning | `#FBBF24` | Degraded states |
+| Alert | `#FB7185` | Incidents and errors |
+
+**Typography**
+
+- Headings: **Space Grotesk Variable** — technical, geometric, distinctive.
+- Body: **Inter Variable** — highly legible for long bilingual copy.
+- Mono: system monospace stack — reserved for IP addresses, timestamps and telemetry labels.
+- Display scale uses `clamp()` so the hero title adapts fluidly instead of jumping between breakpoints.
+
+**Spacing and shape**
+
+- Tailwind’s 4 px spacing scale is the base system.
+- Section rhythm will use `py-16` to `py-24` with generous vertical separation.
+- Cards use a `1.25rem` radius; pills use full rounding.
+- Borders are thin and low-contrast; depth comes from panel tone and restrained cyan glow.
+
+**Motion direction**
+
+- Purposeful entrance and scroll reveals, orbital motion around the hero, subtle telemetry pulses.
+- Framer Motion only; no GSAP.
+- All motion must respect `prefers-reduced-motion`. The shared `Reveal` component already disables movement when reduced motion is enabled.
+- Animation durations around 200–600 ms for UI feedback and 8–30 s for ambient orbital loops.
+
+### i18n approach
+
+- **react-i18next** + **i18next** + **i18next-browser-languagedetector**.
+- One JSON file per language: `src/i18n/locales/en.json`, `fr.json`.
+- English is the fallback; the visitor's choice is stored in `localStorage`.
+- `<html lang>` updates on every language change.
+- A `check:i18n` script verifies that both locales have the same keys.
+
+### Development roadmap
+
+Phase 0 analysis → Phase 1 initialization → 2A visual foundation/navigation/hero layout → 2B hero motion → 3 About → 4 Technical Arsenal → 5A SIREN → 5B other projects → 6 Experience/Education → 7 Contact/Footer → 8 Motion polish → 9 Responsive/accessibility audit → 10 Final testing/SEO → 11 Deployment.
+
+---
+
+## Phase 1 — Implementation summary
+
+### What was implemented
+
+- React 19 + Vite 8 project initialized.
+- Tailwind CSS 4 configured through the official `@tailwindcss/vite` plugin.
+- Global design tokens defined in `src/styles/index.css` using Tailwind’s `@theme`.
+- Self-hosted variable fonts: Inter and Space Grotesk via Fontsource.
+- react-i18next configured with English and French resources and language detection.
+- Working language toggle with `aria-pressed`, persisted preference and `<html lang>` updates.
+- Translated document title and meta description on language change.
+- Reusable components: `Container`, `Button`, `Badge`, `Reveal`, `SkipLink`, `BrandMark`, `LanguageToggle`, `SiteHeader`.
+- Temporary Phase 1 preview page showing tokens, typography and components in both languages.
+- Responsive layout from 320 px upward.
+- Reduced-motion support in the shared `Reveal` component and global CSS.
+- ESLint flat configuration and an i18n key-parity check.
+- Local Git repository initialized on branch `main`.
+- `README.md` and this status file.
+
+### Files created / modified
+
+- `package.json` — project metadata, scripts and dependencies.
+- `package-lock.json` — generated by npm.
+- `vite.config.js` — React and Tailwind plugins, `@` alias.
+- `jsconfig.json` — editor path alias support.
+- `eslint.config.js` — lint rules for React and scripts.
+- `index.html` — document shell, meta tags, favicon.
+- `.gitignore` — excludes dependencies, build output, environment files and `reference/`.
+- `README.md` — setup, scripts, structure and conventions.
+- `PROJECT_STATUS.md` — this file.
+- `public/favicon.svg` — network-node monogram.
+- `src/main.jsx` — React entry point and font/style imports.
+- `src/App.jsx` — app shell, skip link and language sync.
+- `src/styles/index.css` — design tokens, base styles, focus styles, reduced-motion rules.
+- `src/i18n/index.js` — i18next configuration.
+- `src/i18n/locales/en.json` — English copy.
+- `src/i18n/locales/fr.json` — French copy.
+- `src/hooks/useLanguageSync.js` — document language and metadata synchronization.
+- `src/utils/cn.js` — class-name helper.
+- `src/components/ui/Container.jsx`
+- `src/components/ui/Button.jsx`
+- `src/components/ui/Badge.jsx`
+- `src/components/ui/Reveal.jsx`
+- `src/components/ui/SkipLink.jsx`
+- `src/components/brand/BrandMark.jsx`
+- `src/components/i18n/LanguageToggle.jsx`
+- `src/components/layout/SiteHeader.jsx`
+- `src/pages/FoundationPage.jsx` — temporary preview, not the final homepage.
+- `scripts/check-i18n.mjs` — translation-key parity check.
+- Moved: `reference/Ahmed_Oukhchine_SOC_N1_CV.pdf` (ignored by Git).
+
+### Dependencies and rationale
+
+**Runtime**
+
+- `react`, `react-dom` — UI runtime.
+- `framer-motion` — approved animation library.
+- `i18next`, `react-i18next`, `i18next-browser-languagedetector` — approved bilingual approach with persistence.
+- `react-icons` — one icon package covering UI and future technology-brand icons, avoiding multiple icon dependencies.
+- `@fontsource-variable/inter`, `@fontsource-variable/space-grotesk` — self-hosted variable fonts; no third-party font request at runtime.
+
+**Development**
+
+- `vite`, `@vitejs/plugin-react` — build tool and React integration.
+- `tailwindcss`, `@tailwindcss/vite` — styling system and Vite integration.
+- `eslint`, `@eslint/js`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals` — static analysis and React quality checks.
+
+No routing library, form library, GSAP or other animation library is installed.
+
+### Verification performed
+
+- `npm install` — completed successfully; 169 packages installed; `npm audit` reported 0 vulnerabilities.
+- `npm run check:i18n` — passed: 47 keys aligned across `en` and `fr`.
+- `npm run lint` — passed with no errors or warnings.
+- `npm run build` — passed. Output: `index.html` 0.76 kB, CSS 26.42 kB (6.17 kB gzip), JS 440.43 kB (140.78 kB gzip).
+- `npm run dev` — Vite 8.3.8 started on `http://127.0.0.1:5173`; the page returned HTTP 200.
+- Browser verification with headless Microsoft Edge + Chrome DevTools Protocol:
+  - 390 px, 768 px and 1440 px viewports: no horizontal overflow (`scrollWidth === clientWidth` at every width).
+  - Language toggle: EN → FR changed `<html lang>`, document title, hero heading and the persisted `portfolio-language` value; reloading kept French.
+  - `?lng=fr` and `?lng=en` query parameters force a language for testing/sharing.
+  - Reduced-motion emulation (`prefers-reduced-motion: reduce`): the shared reveal wrapper renders at opacity 1 with no hidden inline style.
+  - Console: no runtime errors, warnings, or failed network requests were captured.
+
+Run locally:
+
+```powershell
+cd C:\Users\HP\Desktop\insertion\portfolio
+npm.cmd install
+npm.cmd run dev
+```
+
+Then open the printed local URL. Use the EN / FR control in the header to switch languages.
+
+Useful checks:
+
+```powershell
+npm.cmd run check:i18n
+npm.cmd run lint
+npm.cmd run build
+```
+
+### Known issues / limitations
+
+- The Phase 1 page is a temporary design-token preview, not the final portfolio.
+- The ArtCraft screenshot is missing, so the visual reference could not be analyzed.
+- The design system has **not been formally approved/locked** yet. Phase 1 uses it as a baseline; changes should be confirmed at review.
+- No commit has been made yet, by design.
+- No automated browser tests are configured at this stage.
+
+---
+
+## Placeholders and missing information
+
+1. **ArtCraft screenshot** — not found. Please provide the file path or upload it.
+2. **CV email spelling** — the PDF CV says `ahmed.oukchine1@gmail.com`; the banner uses `ahmed.oukhchine1@gmail.com`. Confirm which one is correct.
+3. **Phone number** — the CV and banner contain `+212 695 244 519`. Confirm whether it should be public on the website.
+4. **LinkedIn URL** — not provided.
+5. **GitHub project URLs** — only the profile URL is in the CV. Need verified URLs for SIREN, Digital Banking, Odoo module, HR system and academic projects.
+6. **Project screenshots / demos** — none supplied. Placeholders will be used in Phases 5A–5B unless provided.
+7. **Exact dates** — SIREN is listed as “2 months”; Marchica internship as “1 month”. Need month(s) and year(s).
+8. **SIREN context** — the PPTX says “2-month capstone / Province of Nador”. Confirm whether the Province was the client, host organization or simply the location.
+9. **Additional academic projects** — names and short descriptions are needed for Phase 5B.
+10. **Profile photo** — a headshot exists at `Completed files of 2025 2026/Professionnel/imagge.png`. Confirm whether it should be used and, if so, crop/quality preferences.
+11. **PPTX content** — confirm whether the 4-slide portfolio deck should be treated as an approved content source.
+12. **Formspree endpoint** — required in Phase 7.
+13. **French copy review** — all French strings in `src/i18n/locales/fr.json` were written by me and need your review.
+14. **CV objective** — confirm whether to keep the TED Concept-specific objective or generalize it for the portfolio.
+
+---
+
+## French copy awaiting review
+
+All French strings in `src/i18n/locales/fr.json` are my own translation and are marked **needs my review**. This includes:
+
+- `meta.title`, `meta.description`
+- `common.*` (brand role, language labels, skip link)
+- `foundation.*` (all preview copy, status items, section descriptions, palette labels and note)
+
+The French copy will be replaced or corrected after your review.
+
+---
+
+## Approval requested
+
+Phase 1 is implemented. Please review:
+
+1. The running foundation preview in both EN and FR.
+2. The design tokens, typography and component direction — the design system is still provisional until you confirm it.
+3. The missing-reference questions above — especially the ArtCraft screenshot and CV email spelling.
+4. Whether the PPTX deck and the headshot should be used as approved content/assets.
+
+Reply with **“Approved”** (or “Looks good” / “Continue”) to lock Phase 1 and allow the Git commit. Reply with modifications if anything should change; I will stay in Phase 1 until it is approved.
