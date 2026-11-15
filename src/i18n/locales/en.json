@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ahmed Oukhchine — Cybersecurity & Network Supervision",
-    "description": "Portfolio of Ahmed Oukhchine, a cybersecurity student and SOC analyst focused on network supervision, security operations and reliable software."
+    "description": "Portfolio of Ahmed Oukhchine, a cybersecurity and network supervision specialist focused on SOC operations, infrastructure monitoring and secure software."
   },
   "common": {
     "brandName": "Ahmed Oukhchine",
@@ -14,56 +14,73 @@
     "english": "English",
     "french": "French",
     "switchTo": "Switch language to {{language}}",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "primaryNavigation": "Primary navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "phaseLabel": "Phase {{number}}"
   },
-  "foundation": {
-    "eyebrow": "Phase 1 · Foundation",
-    "title": "Development environment initialized",
-    "intro": "The React, Vite, Tailwind CSS, Framer Motion and bilingual foundations are in place. The navigation and hero section arrive in Phase 2A.",
-    "primaryAction": "Primary action preview",
-    "secondaryAction": "Secondary action preview",
-    "previewNote": "This temporary preview validates the design tokens and reusable components. It is not the final homepage.",
-    "statusTitle": "Foundation checks",
-    "statusItems": {
-      "stack": "React + Vite + Tailwind CSS",
-      "motion": "Framer Motion with reduced-motion support",
-      "i18n": "English and French translations",
-      "responsive": "Mobile, tablet and desktop layouts"
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "arsenal": "Arsenal",
+    "projects": "Projects",
+    "experience": "Experience",
+    "contact": "Contact",
+    "cta": "Get in touch"
+  },
+  "hero": {
+    "eyebrow": "Cybersecurity · Network Supervision",
+    "title": "I read the network. I build the defense.",
+    "subtitle": "Software engineering student focused on cybersecurity and network supervision. I turn ICMP/SNMP telemetry, security testing and full-stack development into clear, reliable operations.",
+    "primaryCta": "Explore my work",
+    "secondaryCta": "Let's talk",
+    "details": {
+      "locationLabel": "Based in",
+      "location": "Nador, Morocco",
+      "educationLabel": "Education",
+      "education": "EST Nador · DUT 2024–2026",
+      "languagesLabel": "Languages",
+      "languages": "Arabic · English · French"
     },
-    "sections": {
-      "palette": {
-        "title": "Color tokens",
-        "description": "A dark operational canvas with a cyan signal color, violet depth and clear semantic states."
+    "visualMeta": "Network map / 01",
+    "visualStatus": "Signal path",
+    "visualLabel": "Conceptual network map",
+    "visualFooter": "Monitoring · Alerting · Analytics",
+    "visualNodes": {
+      "siren": "SIREN",
+      "icmp": "ICMP",
+      "snmp": "SNMP",
+      "soc": "SOC",
+      "react": "REACT"
+    }
+  },
+  "futureSections": {
+    "eyebrow": "Phase 2A scaffold",
+    "title": "Sections in progress",
+    "description": "Navigation is functional now. Each destination is replaced by its full section in the dedicated phase.",
+    "note": "These placeholder anchors exist so every navigation link and CTA works during development. They are not final content.",
+    "items": {
+      "about": {
+        "title": "About",
+        "description": "Background, strengths and language profile."
       },
-      "typography": {
-        "title": "Typography",
-        "description": "Space Grotesk gives headings a technical edge; Inter keeps long-form reading calm and legible.",
-        "displayLabel": "Display · Space Grotesk",
-        "displaySample": "Network clarity, engineered.",
-        "bodyLabel": "Body · Inter",
-        "bodySample": "Monitoring, security and software engineering are presented through a precise, readable interface built for recruiters and technical teams."
+      "arsenal": {
+        "title": "Arsenal",
+        "description": "Tools, languages and technical environments."
       },
-      "components": {
-        "title": "Reusable components",
-        "description": "Buttons, badges, containers and reveal animations share the same tokens and accessibility rules.",
-        "badge": "Systems online",
-        "cardTitle": "Built for consistency",
-        "cardBody": "Every visible string comes from the translation files. The language toggle updates the document language and persists the visitor's choice."
+      "projects": {
+        "title": "Projects",
+        "description": "SIREN and selected case studies."
+      },
+      "experience": {
+        "title": "Experience",
+        "description": "Internship, education and academic context."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Email, links and contact form."
       }
-    },
-    "paletteLabels": {
-      "canvas": "Canvas",
-      "panel": "Panel",
-      "line": "Line",
-      "ink": "Ink",
-      "muted": "Muted",
-      "primary": "Signal",
-      "secondary": "Depth",
-      "success": "Success",
-      "warning": "Warning",
-      "danger": "Alert"
-    },
-    "note": "Temporary Phase 1 preview — the real navigation, hero and sections are built in the next phases.",
-    "phaseBadge": "Environment ready"
+    }
   }
 }

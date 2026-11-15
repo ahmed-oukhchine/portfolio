@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ahmed Oukhchine — Cybersécurité et supervision réseau",
-    "description": "Portfolio d'Ahmed Oukhchine, étudiant en cybersécurité et analyste SOC orienté supervision réseau, opérations de sécurité et logiciels fiables."
+    "description": "Portfolio d'Ahmed Oukhchine, spécialisé en cybersécurité et supervision réseau, orienté opérations SOC, surveillance d'infrastructure et logiciels sécurisés."
   },
   "common": {
     "brandName": "Ahmed Oukhchine",
@@ -14,56 +14,73 @@
     "english": "Anglais",
     "french": "Français",
     "switchTo": "Passer la langue en {{language}}",
-    "skipToContent": "Aller au contenu principal"
+    "skipToContent": "Aller au contenu principal",
+    "primaryNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation",
+    "phaseLabel": "Phase {{number}}"
   },
-  "foundation": {
-    "eyebrow": "Phase 1 · Fondations",
-    "title": "Environnement de développement initialisé",
-    "intro": "Les fondations React, Vite, Tailwind CSS, Framer Motion et bilingues sont en place. La navigation et la section d'accueil arrivent en phase 2A.",
-    "primaryAction": "Aperçu de l'action principale",
-    "secondaryAction": "Aperçu de l'action secondaire",
-    "previewNote": "Cet aperçu temporaire valide les jetons de design et les composants réutilisables. Ce n'est pas la page d'accueil finale.",
-    "statusTitle": "Vérifications des fondations",
-    "statusItems": {
-      "stack": "React + Vite + Tailwind CSS",
-      "motion": "Framer Motion avec prise en charge de la réduction des animations",
-      "i18n": "Traductions anglaise et française",
-      "responsive": "Mises en page mobile, tablette et bureau"
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "arsenal": "Arsenal",
+    "projects": "Projets",
+    "experience": "Parcours",
+    "contact": "Contact",
+    "cta": "Me contacter"
+  },
+  "hero": {
+    "eyebrow": "Cybersécurité · Supervision réseau",
+    "title": "Je lis le réseau. Je construis la défense.",
+    "subtitle": "Étudiant en ingénierie logicielle spécialisé en cybersécurité et supervision réseau. Je transforme la télémétrie ICMP/SNMP, les tests de sécurité et le développement full-stack en opérations claires et fiables.",
+    "primaryCta": "Découvrir mes projets",
+    "secondaryCta": "Échangeons",
+    "details": {
+      "locationLabel": "Basé à",
+      "location": "Nador, Maroc",
+      "educationLabel": "Formation",
+      "education": "EST Nador · DUT 2024–2026",
+      "languagesLabel": "Langues",
+      "languages": "Arabe · Anglais · Français"
     },
-    "sections": {
-      "palette": {
-        "title": "Jetons de couleur",
-        "description": "Un fond sombre et opérationnel, une couleur de signal cyan, une profondeur violette et des états sémantiques clairs."
+    "visualMeta": "Carte réseau / 01",
+    "visualStatus": "Chemin du signal",
+    "visualLabel": "Cartographie réseau conceptuelle",
+    "visualFooter": "Supervision · Alertes · Analyse",
+    "visualNodes": {
+      "siren": "SIREN",
+      "icmp": "ICMP",
+      "snmp": "SNMP",
+      "soc": "SOC",
+      "react": "REACT"
+    }
+  },
+  "futureSections": {
+    "eyebrow": "Structure de la phase 2A",
+    "title": "Sections en cours",
+    "description": "La navigation est fonctionnelle dès maintenant. Chaque destination sera remplacée par sa section complète dans la phase dédiée.",
+    "note": "Ces ancres temporaires permettent à chaque lien de navigation et à chaque bouton d'action de fonctionner pendant le développement. Ce contenu n'est pas définitif.",
+    "items": {
+      "about": {
+        "title": "À propos",
+        "description": "Parcours, forces et profil linguistique."
       },
-      "typography": {
-        "title": "Typographie",
-        "description": "Space Grotesk donne aux titres une présence technique ; Inter garde les textes longs calmes et lisibles.",
-        "displayLabel": "Titres · Space Grotesk",
-        "displaySample": "La clarté du réseau, par conception.",
-        "bodyLabel": "Texte · Inter",
-        "bodySample": "La supervision, la sécurité et l'ingénierie logicielle sont présentées dans une interface précise et lisible, pensée pour les recruteurs et les équipes techniques."
+      "arsenal": {
+        "title": "Arsenal",
+        "description": "Outils, langages et environnements techniques."
       },
-      "components": {
-        "title": "Composants réutilisables",
-        "description": "Les boutons, badges, conteneurs et animations d'apparition partagent les mêmes jetons et règles d'accessibilité.",
-        "badge": "Systèmes en ligne",
-        "cardTitle": "Conçu pour la cohérence",
-        "cardBody": "Chaque texte visible provient des fichiers de traduction. Le sélecteur de langue met à jour la langue du document et conserve le choix du visiteur."
+      "projects": {
+        "title": "Projets",
+        "description": "SIREN et études de cas sélectionnées."
+      },
+      "experience": {
+        "title": "Parcours",
+        "description": "Stage, formation et contexte académique."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "E-mail, liens et formulaire de contact."
       }
-    },
-    "paletteLabels": {
-      "canvas": "Fond",
-      "panel": "Panneau",
-      "line": "Ligne",
-      "ink": "Encre",
-      "muted": "Atténué",
-      "primary": "Signal",
-      "secondary": "Profondeur",
-      "success": "Succès",
-      "warning": "Avertissement",
-      "danger": "Alerte"
-    },
-    "note": "Aperçu temporaire de la phase 1 — la navigation, la section d'accueil et les vraies sections seront construites dans les phases suivantes.",
-    "phaseBadge": "Environnement prêt"
+    }
   }
 }

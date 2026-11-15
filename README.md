@@ -4,7 +4,9 @@ Bilingual (English / French) portfolio for Ahmed Oukhchine, focused on cybersecu
 
 Built with **React 19 + Vite 8 + Tailwind CSS 4 + Framer Motion + react-i18next**.
 
-> Current status: **Phase 1 — Project Initialization**. The homepage is intentionally a temporary foundation preview. The real navigation and hero arrive in Phase 2A.
+Repository: **https://github.com/ahmed-oukhchine/portfolio**
+
+> Current status: **Phase 2A — Visual Foundation, Navigation & Hero Layout**, implemented, committed and pushed for review. The header, desktop navigation, mobile menu, hero and placeholder section anchors are in place. Hero motion arrives in Phase 2B.
 
 ## Requirements
 
@@ -51,9 +53,14 @@ portfolio/
 ├─ src/
 │  ├─ components/
 │  │  ├─ brand/               # BrandMark
+│  │  ├─ hero/                # Hero, HeroVisual
 │  │  ├─ i18n/                # LanguageToggle
-│  │  ├─ layout/              # SiteHeader
+│  │  ├─ layout/              # SiteHeader, MobileMenu
+│  │  ├─ sections/            # FutureSections placeholders
 │  │  └─ ui/                  # Button, Badge, Container, Reveal, SkipLink
+│  ├─ data/
+│  │  ├─ navigation.js        # nav hrefs and copy keys
+│  │  └─ futureSections.js    # placeholder section ids and phases
 │  ├─ hooks/
 │  │  └─ useLanguageSync.js   # lang attribute + translated document metadata
 │  ├─ i18n/
@@ -62,7 +69,7 @@ portfolio/
 │  │     ├─ en.json
 │  │     └─ fr.json
 │  ├─ pages/
-│  │  └─ FoundationPage.jsx   # temporary Phase 1 preview
+│  │  └─ HomePage.jsx         # header + hero + placeholder anchors
 │  ├─ styles/
 │  │  └─ index.css            # Tailwind import, design tokens, base styles
 │  ├─ utils/
@@ -89,6 +96,8 @@ Design tokens are defined in `src/styles/index.css` using Tailwind CSS 4's `@the
 
 ## Notes for the next phases
 
+- Phase 2B adds motion to the existing static hero visual; the layout is intentionally stable first.
+- The About, Arsenal, Projects, Experience and Contact cards are placeholder anchors and will be replaced in Phases 3–7.
 - Do not add GSAP or another animation library without approval.
 - Keep every visible string in the translation files.
 - Respect `prefers-reduced-motion` in every new animation.

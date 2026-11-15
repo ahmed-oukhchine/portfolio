@@ -1,6 +1,6 @@
 import { SkipLink } from '@/components/ui/SkipLink'
 import { useLanguageSync } from '@/hooks/useLanguageSync'
-import { FoundationPage } from '@/pages/FoundationPage'
+import { HomePage } from '@/pages/HomePage'
 
 export default function App() {
   useLanguageSync()
@@ -8,7 +8,7 @@ export default function App() {
   return (
     <>
       <SkipLink />
-      <FoundationPage />
+      <HomePage />
     </>
   )
 }

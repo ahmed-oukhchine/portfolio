@@ -2,9 +2,9 @@
 
 Last updated: 15 November 2026
 
-**Current phase:** Phase 2A — Visual Foundation, Navigation & Hero Layout (in progress)
-**Next phase:** Phase 2B — Hero Animations & Visual Effects (not started)
-**Git:** Local repository initialized on branch `main`. Phase 1 is approved and will be committed as the first checkpoint.
+**Current phase:** Phase 2A — Visual Foundation, Navigation & Hero Layout (implemented, published for review)
+**Next phase:** Phase 2B — Hero Animations & Visual Effects (blocked until explicit Phase 2A approval)
+**Git:** Phase 1 committed as `0e4e15f`. Phase 2A is committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 2B remains blocked until approval.
 
 ---
 
@@ -13,9 +13,9 @@ Last updated: 15 November 2026
 | Phase | Status | Notes |
 | --- | --- | --- |
 | 0 — Project Analysis & Planning | Analysis completed; design direction approved | The instruction to continue to Phase 2 is treated as approval of the Phase 0 direction. ArtCraft visual reference is still missing. |
-| 1 — Project Initialization | Approved | Environment, tokens, i18n, reusable components and temporary preview verified. |
-| 2A — Visual Foundation, Navigation & Hero | In progress | Navigation, hero layout, responsive behavior and placeholder anchors. |
-| 2B — Hero Animations & Visual Effects | Not started | Blocked by Phase 2A approval. |
+| 1 — Project Initialization | Approved and committed | Commit `0e4e15f`. The design system is locked. |
+| 2A — Visual Foundation, Navigation & Hero | Implemented; published for review | Navigation, hero layout, mobile menu, responsive behavior, conceptual network visual and placeholder anchors. Pushed to GitHub; Phase 2B remains blocked. |
+| 2B — Hero Animations & Visual Effects | Blocked | Starts only after Phase 2A approval. |
 | 3–11 | Not started | Follow the agreed roadmap. |
 
 ---
@@ -255,11 +255,111 @@ npm.cmd run build
 
 ### Known issues / limitations
 
-- The Phase 1 page is a temporary design-token preview, not the final portfolio.
-- The ArtCraft screenshot is missing, so the visual reference could not be analyzed.
-- The design system has **not been formally approved/locked** yet. Phase 1 uses it as a baseline; changes should be confirmed at review.
-- No commit has been made yet, by design.
-- No automated browser tests are configured at this stage.
+- The Phase 1 page was a temporary design-token preview and has been replaced by the real homepage shell in Phase 2A.
+- The ArtCraft screenshot is still missing, so the visual reference could not be compared.
+- The design system is now locked as part of the Phase 1 approval. Changes to colors or typography require explanation and approval.
+- Phase 1 is committed as `0e4e15f`.
+- No automated browser tests are configured at this stage; verification used headless Microsoft Edge with Chrome DevTools Protocol.
+
+---
+
+## Phase 2A — Implementation summary
+
+### Status
+
+Implemented and published at the owner's request. Phase 2B remains blocked until explicit approval.
+
+### What was implemented
+
+- Fixed site header with brand block, desktop navigation and a translated “Get in touch” CTA.
+- Desktop navigation for Home, About, Arsenal, Projects, Experience and Contact.
+- Mobile menu for widths below 1024 px:
+  - full-height panel below the header;
+  - numbered navigation links;
+  - language toggle on phones;
+  - contact CTA;
+  - Escape-to-close, link-click close and body scroll lock;
+  - solid background so hero content cannot show through.
+- Language toggle in the header from 640 px upward. On phones it is available inside the mobile menu.
+- Hero section with:
+  - eyebrow badge;
+  - bilingual headline and subtitle;
+  - primary and secondary CTAs;
+  - full-width details strip for location, education and languages;
+  - conceptual network visual with SIREN, ICMP, SNMP, SOC and REACT nodes;
+  - visual metadata and telemetry footer labels.
+- Placeholder anchor cards for About, Arsenal, Projects, Experience and Contact so every navigation link and CTA works before the real sections exist.
+- Responsive layout from 320 px upward.
+- All visible Phase 2A copy, including the visual node labels, lives in the translation files.
+- `FoundationPage` was deleted; `HomePage` is now the application home.
+- README and this status file were updated.
+
+### Files created / modified
+
+**Created**
+
+- `src/components/layout/MobileMenu.jsx` — animated mobile navigation with Escape handling and scroll lock.
+- `src/components/hero/Hero.jsx` — hero copy, CTAs and details strip.
+- `src/components/hero/HeroVisual.jsx` — static conceptual network map prepared for Phase 2B motion.
+- `src/components/sections/FutureSections.jsx` — placeholder anchors for later phases.
+- `src/pages/HomePage.jsx` — header, main content, hero and placeholders.
+- `src/data/navigation.js` — navigation hrefs and translation keys.
+- `src/data/futureSections.js` — placeholder section ids, phases and copy keys.
+
+**Modified**
+
+- `src/App.jsx` — renders `HomePage` instead of `FoundationPage`.
+- `src/components/layout/SiteHeader.jsx` — fixed header, desktop nav, CTA, language toggle and menu trigger.
+- `src/i18n/locales/en.json` — Phase 2A navigation, hero and placeholder copy.
+- `src/i18n/locales/fr.json` — French equivalents, marked for review.
+- `index.html` — updated default meta description.
+- `PROJECT_STATUS.md` — Phase 2A status.
+- `README.md` — structure and status updates.
+
+**Deleted**
+
+- `src/pages/FoundationPage.jsx` — temporary Phase 1 preview.
+
+No dependencies were added in Phase 2A.
+
+### Technical decisions
+
+- **Mobile menu is rendered outside the `<header>`.** The header uses `backdrop-blur`; in Chromium this makes the header a containing block for fixed-position descendants. Rendering the full-height menu inside it collapsed the panel to the header height. Moving it to a sibling restores viewport-relative positioning.
+- **Responsive visibility uses wrapper elements.** Tailwind orders `.hidden` before `.inline-flex`, so combining `hidden` with a component that already has `inline-flex` left the CTA and language toggle visible on phones. Wrappers with `hidden sm:flex` / `hidden md:block` remove the conflicting display utilities.
+- **Details strip spans the full hero width.** Keeping it inside the text column made the education and language values wrap awkwardly at 1024–1440 px. The full-width strip keeps every value on one line.
+- **Header tagline is hidden between 1024 and 1279 px.** With the six desktop navigation links, the full “Cybersecurity & Network Supervision” tagline no longer fit at laptop widths. It is fully visible below 1024 px and from 1280 px upward.
+- **Hero visual is intentionally static in Phase 2A.** The network map, nodes and footer establish the layout and design; orbital and telemetry motion belong to Phase 2B.
+- **Placeholder anchors are deliberate.** Each card uses `scroll-mt-28` so the fixed header does not cover the target. They will be replaced by real sections in Phases 3–7.
+- **No new dependencies.** React Icons, Framer Motion, i18next and the Phase 1 components cover Phase 2A.
+
+### Verification performed
+
+- `npm run check:i18n` — passed: **56 keys aligned** across `en` and `fr`.
+- `npm run lint` — passed with no errors or warnings.
+- `npm run build` — passed.
+  - CSS: 37.56 kB (7.79 kB gzip)
+  - JS: 450.47 kB (144.02 kB gzip)
+- Headless Microsoft Edge + Chrome DevTools Protocol checks:
+  - 320, 390, 768, 1024, 1280 and 1440 px: no horizontal overflow.
+  - Every desktop navigation link points to an element that exists.
+  - Language toggle updates `<html lang>`, document title, hero heading, details and visual labels; the choice persists after reload.
+  - Query parameters `?lng=en` and `?lng=fr` select the language.
+  - Mobile menu at 390 × 844: starts below the 64 px header, fills the remaining 780 px, locks body scroll, closes on Escape and on link click.
+  - Tablet menu at 768 × 1024: starts below the 80 px header, fills the remaining 944 px.
+  - Reduced-motion emulation: hero content remains visible with no hidden animation styles.
+  - Console: no runtime errors, warnings or failed network requests.
+- Visual review at each breakpoint led to fixes for header cramping, tagline truncation, mobile-menu transparency, visual-footer wrapping and the details strip.
+
+### Known issues / limitations
+
+- About, Arsenal, Projects, Experience and Contact are placeholder anchor cards, not real content. Their copy will be replaced in Phases 3–7.
+- There is no active-navigation or scroll-spy state yet; planned for the motion/polish phase.
+- The mobile menu does not trap focus or declare `aria-modal`; this belongs to the Phase 9 accessibility audit.
+- On phones, the language switch is inside the mobile menu rather than the header.
+- The header tagline is hidden from 1024 to 1279 px to prevent truncation.
+- The hero visual is static until Phase 2B.
+- French copy still needs the owner's review.
+- Phase 2A is committed and pushed; Phase 2B remains blocked until explicit approval.
 
 ---
 
@@ -287,20 +387,25 @@ npm.cmd run build
 All French strings in `src/i18n/locales/fr.json` are my own translation and are marked **needs my review**. This includes:
 
 - `meta.title`, `meta.description`
-- `common.*` (brand role, language labels, skip link)
-- `foundation.*` (all preview copy, status items, section descriptions, palette labels and note)
+- `common.*` — brand name and role, language labels, menu labels, navigation label, skip link and phase label
+- `nav.*` — Home, About, Arsenal, Projects, Experience, Contact and the header CTA
+- `hero.*` — eyebrow, headline, subtitle, CTAs, location/education/languages details, visual metadata and node labels
+- `futureSections.*` — placeholder section titles and descriptions
 
-The French copy will be replaced or corrected after your review.
+The headline is currently **“Je lis le réseau. Je construis la défense.”** and the subtitle is **“Étudiant en ingénierie logicielle spécialisé en cybersécurité et supervision réseau…”**. Please correct anything that does not match your preferred French.
 
 ---
 
 ## Approval requested
 
-Phase 1 is implemented. Please review:
+Phase 2A is implemented and published at **https://github.com/ahmed-oukhchine/portfolio** for review. The development server is running at **http://127.0.0.1:5173** (French: **http://127.0.0.1:5173/?lng=fr**).
 
-1. The running foundation preview in both EN and FR.
-2. The design tokens, typography and component direction — the design system is still provisional until you confirm it.
-3. The missing-reference questions above — especially the ArtCraft screenshot and CV email spelling.
-4. Whether the PPTX deck and the headshot should be used as approved content/assets.
+Please review:
 
-Reply with **“Approved”** (or “Looks good” / “Continue”) to lock Phase 1 and allow the Git commit. Reply with modifications if anything should change; I will stay in Phase 1 until it is approved.
+1. The fixed header, desktop navigation and language/CTA controls at desktop widths.
+2. The hero layout, headline, details strip and conceptual network visual.
+3. The mobile header and full-height mobile menu at phone/tablet widths.
+4. The placeholder anchor cards — they are scaffolding, not final content.
+5. The French copy listed above.
+
+Reply with **“Approved”** (or “Looks good” / “Continue”) to begin **Phase 2B — Hero Animations & Visual Effects**. If anything should change, tell me and I will address it in a follow-up commit while staying in Phase 2A.
