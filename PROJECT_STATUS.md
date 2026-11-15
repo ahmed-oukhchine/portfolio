@@ -2,9 +2,9 @@
 
 Last updated: 15 November 2026
 
-**Current phase:** Phase 2B — Hero Animations & Visual Effects (implemented, published for review)
-**Next phase:** Phase 3 — About (blocked until explicit Phase 2B approval)
-**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`. Pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 3 remains blocked until approval.
+**Current phase:** Phase 3 — About (implemented, published for review)
+**Next phase:** Phase 4 — Technical Arsenal (blocked until explicit Phase 3 approval)
+**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`. Phase 3 committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 4 remains blocked until approval.
 
 ---
 
@@ -15,8 +15,9 @@ Last updated: 15 November 2026
 | 0 — Project Analysis & Planning | Analysis completed; design direction approved | The instruction to continue to Phase 2 is treated as approval of the Phase 0 direction. ArtCraft visual reference is still missing. |
 | 1 — Project Initialization | Approved and committed | Commit `0e4e15f`. The design system is locked. |
 | 2A — Visual Foundation, Navigation & Hero | Approved and published | Navigation, hero layout, mobile menu, responsive behavior, conceptual network visual and placeholder anchors. Commit `57cd3b9`. |
-| 2B — Hero Animations & Visual Effects | Implemented; published for review | Staged hero entrance, orbital rings, signal pulses, scanner sweep, pointer parallax, telemetry ping and reduced-motion fallbacks. |
-| 3–11 | Not started | Follow the agreed roadmap. Phase 3 starts after Phase 2B approval. |
+| 2B — Hero Animations & Visual Effects | Approved and published | Staged hero entrance, orbital rings, signal pulses, scanner sweep, pointer parallax, telemetry ping and reduced-motion fallbacks. Commit `f532532`. |
+| 3 — About | Implemented; published for review | Profile narrative, strengths, at-a-glance dossier, Observe/Test/Build approach, AO monogram panel and reduced-motion-aware reveals. |
+| 4–11 | Not started | Follow the agreed roadmap. Phase 4 starts after Phase 3 approval. |
 
 ---
 
@@ -367,7 +368,7 @@ No dependencies were added in Phase 2A.
 
 ### Status
 
-Implemented, verified and published at the owner's request. Published as `f532532`, then merged with the owner's remote README revision `1ac1d52` as `640d5a1`. Phase 3 remains blocked until explicit Phase 2B approval.
+Approved by the owner on 15 November 2026. Published as `f532532`, then merged with the owner's remote README revision `1ac1d52` as `640d5a1`. Phase 3 started after that approval.
 
 ### What was implemented
 
@@ -438,7 +439,93 @@ No files were created or deleted. Dependency versions are unchanged.
 - Hero motion is decorative and changes no content or layout semantics.
 - French copy still needs the owner's review; Phase 2B added no new strings.
 - The owner's remote README revision (`1ac1d52`) replaced the long project README with a title-only version; it is preserved. The detailed README remains in Git history and can be restored on request.
-- Phase 2B is committed and pushed; Phase 3 remains blocked until explicit approval.
+- Phase 2B is committed and pushed; Phase 3 started after owner approval.
+
+---
+
+## Phase 3 — Implementation summary
+
+### Status
+
+Implemented, verified and published at the owner's request. Phase 4 remains blocked until explicit Phase 3 approval.
+
+### What was implemented
+
+- Real About section at `#about`, replacing the Phase 2A placeholder card.
+- Two-column editorial layout:
+  - narrative column with section eyebrow, headline, three paragraphs, working strengths and a CTA to the arsenal;
+  - profile dossier with an AO monogram, name, role and four at-a-glance facts.
+- “Observe. Test. Build.” approach strip with three numbered cards.
+- All copy based on CV-confirmed facts:
+  - current DUT at EST Nador (2024–2026);
+  - baccalaureate in Physical Sciences and Chemistry;
+  - two-month SIREN network-supervision project;
+  - one-month web development internship at Marchica Lagoon Development Agency;
+  - autonomy, critical thinking, teamwork and adaptability;
+  - Arabic native, English good, French intermediate.
+- No employer-specific TED Concept objective in the public copy; the focus stays general until the owner confirms it.
+- Roadmap section updated:
+  - About placeholder removed from `futureSections`;
+  - four remaining placeholders (Arsenal, Projects, Experience, Contact) now use a 2/4-column grid;
+  - eyebrow and description changed to “Roadmap / Sections coming next” in both languages.
+- Section reveal uses the shared `Reveal` component; reduced motion renders the content immediately.
+- All visible copy lives in `en.json` and `fr.json`; key parity is **83**.
+- No new dependencies, no design-token changes and no profile photo.
+
+### Files created / modified
+
+**Created**
+
+- `src/components/about/About.jsx` — the complete About section, dossier panel and approach strip.
+
+**Modified**
+
+- `src/pages/HomePage.jsx` — renders About between the hero and the roadmap.
+- `src/data/futureSections.js` — removes the About placeholder.
+- `src/components/sections/FutureSections.jsx` — 2/4-column grid for the four remaining cards.
+- `src/i18n/locales/en.json` — About copy, roadmap copy and removal of the About placeholder keys.
+- `src/i18n/locales/fr.json` — French equivalents, marked for review.
+- `PROJECT_STATUS.md` — Phase 3 status and verification.
+
+`README.md` was not modified; the owner's title-only revision remains in place. No files were deleted. No dependency versions changed.
+
+### Technical decisions
+
+- **CV-confirmed facts only.** The narrative stops at what the CV and deck support; the TED Concept-specific objective is not repeated. Exact SIREN and internship months are omitted because they are still unconfirmed.
+- **No profile photo.** The headshot has not been approved for use, so the dossier uses an AO monogram framed in the locked design language instead of a placeholder image.
+- **About and experience are separated.** About introduces the person and approach; SIREN, the internship, education detail and dates belong to Phases 5A and 6.
+- **Placeholder scaffolding shrinks as sections ship.** The About card is removed rather than left as a duplicate anchor, and the remaining cards reflow to a 2/4-column grid.
+- **Motion is reused, not added.** About uses the existing `Reveal` component, which disables movement under `prefers-reduced-motion`.
+- **Section numbering supports the roadmap.** “01 — Profile” establishes the pattern for the remaining numbered sections.
+- **The design system is unchanged.** No color, typography, spacing or radius tokens were modified.
+
+### Verification performed
+
+- `npm run check:i18n` — passed: **83 keys aligned** across `en` and `fr`.
+- `npm run lint` — passed with no errors or warnings.
+- `npm run build` — passed.
+  - CSS: 43.73 kB (8.46 kB gzip)
+  - JS: 467.12 kB (148.68 kB gzip)
+- Headless Brave (Chromium 157) + Chrome DevTools Protocol:
+  - 320, 390, 768, 1024, 1280 and 1440 px: no horizontal overflow; About exists at every width; four roadmap cards remain and every nav target exists.
+  - Clicking the header's About link landed the section 96 px below the viewport top with `#about` in the URL.
+  - Reveal check: the About headline and dossier reached full opacity after scrolling into view.
+  - Approach strip: the English and French headings, all three cards and the 01/02/03 indices were visible.
+  - French pass: headline, strengths, values and approach steps all render in French; no stale Phase 2A placeholder copy remains.
+  - Reduced motion: headline opacity 1, no transform and no inline opacity-0 elements.
+  - Console: no runtime errors or failed requests.
+  - Screenshots reviewed at 320, 390, 768, 1024 and 1440 px in English, plus French desktop, reduced-motion desktop and the full About section on desktop and mobile.
+- A stale Vite module cache initially served the pre-About page; the dev server was restarted and the verification repeated against the current module graph.
+
+### Known issues / limitations
+
+- The profile dossier uses a monogram because the headshot is not approved for use.
+- French copy still needs the owner's review.
+- SIREN and Marchica dates are omitted until the exact months are confirmed.
+- About mentions SIREN and the internship only in summary form; full case studies arrive in Phases 5A and 6.
+- The roadmap section is still scaffolding; its four remaining cards will be replaced one phase at a time.
+- The owner's README is still title-only; the detailed README remains in Git history.
+- Phase 3 is committed and pushed; Phase 4 remains blocked until explicit approval.
 
 ---
 
@@ -453,7 +540,7 @@ No files were created or deleted. Dependency versions are unchanged.
 7. **Exact dates** — SIREN is listed as “2 months”; Marchica internship as “1 month”. Need month(s) and year(s).
 8. **SIREN context** — the PPTX says “2-month capstone / Province of Nador”. Confirm whether the Province was the client, host organization or simply the location.
 9. **Additional academic projects** — names and short descriptions are needed for Phase 5B.
-10. **Profile photo** — a headshot exists at `Completed files of 2025 2026/Professionnel/imagge.png`. Confirm whether it should be used and, if so, crop/quality preferences.
+10. **Profile photo** — a headshot exists at `Completed files of 2025 2026/Professionnel/imagge.png`. The About section currently uses an AO monogram because use of the photo is not approved. Confirm whether to use it and, if so, crop/quality preferences.
 11. **PPTX content** — confirm whether the 4-slide portfolio deck should be treated as an approved content source.
 12. **Formspree endpoint** — required in Phase 7.
 13. **French copy review** — all French strings in `src/i18n/locales/fr.json` were written by me and need your review.
@@ -469,22 +556,23 @@ All French strings in `src/i18n/locales/fr.json` are my own translation and are 
 - `common.*` — brand name and role, language labels, menu labels, navigation label, skip link and phase label
 - `nav.*` — Home, About, Arsenal, Projects, Experience, Contact and the header CTA
 - `hero.*` — eyebrow, headline, subtitle, CTAs, location/education/languages details, visual metadata and node labels
-- `futureSections.*` — placeholder section titles and descriptions
+- `about.*` — eyebrow, headline, narrative, strengths, dossier labels and values, approach steps and CTA
+- `futureSections.*` — updated roadmap eyebrow and description, plus the remaining placeholder titles and descriptions
 
-The headline is currently **“Je lis le réseau. Je construis la défense.”** and the subtitle is **“Étudiant en ingénierie logicielle spécialisé en cybersécurité et supervision réseau…”**. Please correct anything that does not match your preferred French.
+The hero headline is currently **“Je lis le réseau. Je construis la défense.”** and the subtitle is **“Étudiant en ingénierie logicielle spécialisé en cybersécurité et supervision réseau…”**. The About headline is **“Je travaille là où les réseaux, la sécurité et le logiciel se rencontrent.”** Please correct anything that does not match your preferred French.
 
 ---
 
 ## Approval requested
 
-Phase 2B is implemented, verified and published at **https://github.com/ahmed-oukhchine/portfolio** for review. The development server is running at **http://127.0.0.1:5173** (French: **http://127.0.0.1:5173/?lng=fr**).
+Phase 3 is implemented, verified and published at **https://github.com/ahmed-oukhchine/portfolio** for review. The development server is running at **http://127.0.0.1:5173** (French: **http://127.0.0.1:5173/?lng=fr**).
 
 Please review:
 
-1. Reload the home page and watch the hero entrance sequence.
-2. Let the network visual run: orbiting rings, signal pulses, scanner sweep and hub sonar.
-3. Move the pointer across the visual on a desktop to feel the parallax; confirm it resets when you leave.
-4. Test it at phone and tablet widths, and with “reduce motion” enabled in your OS.
-5. Review the French copy listed above; Phase 2B added no strings.
+1. The About section at `#about`: headline, narrative, strengths and the profile dossier.
+2. The “Observe. Test. Build.” approach cards below the main grid.
+3. Phone and tablet layouts, especially the narrative → dossier → approach order.
+4. The French version; all new strings need your review.
+5. The updated roadmap section — About has been removed and four placeholders remain.
 
-Reply with **“Approved”** (or “Looks good” / “Continue”) to begin **Phase 3 — About**. If anything should change, tell me and I will address it in a follow-up commit while staying in Phase 2B.
+Reply with **“Approved”** (or “Looks good” / “Continue”) to begin **Phase 4 — Technical Arsenal**. If anything should change, tell me and I will address it in a follow-up commit while staying in Phase 3.

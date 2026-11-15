@@ -1,11 +1,5 @@
 export const futureSections = [
   {
-    id: 'about',
-    phase: 3,
-    titleKey: 'futureSections.items.about.title',
-    descriptionKey: 'futureSections.items.about.description',
-  },
-  {
     id: 'arsenal',
     phase: 4,
     titleKey: 'futureSections.items.arsenal.title',

@@ -55,16 +55,49 @@
       "react": "REACT"
     }
   },
+  "about": {
+    "eyebrow": "01 — Profil",
+    "title": "Je travaille là où les réseaux, la sécurité et le logiciel se rencontrent.",
+    "intro": "Je suis Ahmed Oukhchine, étudiant en ingénierie logicielle basé à Nador, au Maroc. Mon travail se situe à l'intersection de la supervision réseau, de la cybersécurité et du développement full-stack : lire les signaux d'une infrastructure, tester ses points de défaillance et construire des logiciels qui rendent le résultat exploitable.",
+    "background": "Je prépare un DUT en génie logiciel et cybersécurité à l'EST Nador (2024–2026), après un baccalauréat en sciences physiques et chimie. Mon projet SIREN, mené sur deux mois, portait sur la supervision réseau ; j'ai également effectué un stage d'un mois en développement web à l'Agence de développement de la lagune de Marchica.",
+    "principles": "Je valorise l'autonomie, l'esprit critique, le travail d'équipe et l'adaptabilité — des qualités que je mobilise lorsqu'un réseau dysfonctionne, qu'un test remet une hypothèse en question ou qu'un projet a besoin d'une prochaine étape claire.",
+    "strengthsLabel": "Points forts",
+    "cta": "Explorer l'arsenal technique",
+    "strengths": {
+      "autonomy": "Autonomie",
+      "criticalThinking": "Esprit critique",
+      "teamwork": "Travail d'équipe",
+      "adaptability": "Adaptabilité"
+    },
+    "panel": {
+      "eyebrow": "Dossier de profil / 01",
+      "monogram": "AO",
+      "locationLabel": "Basé à",
+      "location": "Nador, Maroc",
+      "educationLabel": "Formation",
+      "education": "EST Nador · DUT Génie logiciel et cybersécurité · 2024–2026",
+      "languagesLabel": "Langues",
+      "languages": "Arabe (maternelle) · Anglais (bon niveau) · Français (intermédiaire)",
+      "focusLabel": "Axes",
+      "focus": "Supervision réseau · Opérations SOC · Logiciels sécurisés"
+    },
+    "approach": {
+      "eyebrow": "Ma méthode",
+      "title": "Observer. Tester. Construire.",
+      "observeTitle": "Observer",
+      "observeText": "Commencer par la télémétrie : ICMP, SNMP et disponibilité réseau avant toute conclusion.",
+      "testTitle": "Tester",
+      "testText": "Valider les hypothèses par des tests de sécurité contrôlés, puis documenter ce qui casse.",
+      "buildTitle": "Construire",
+      "buildText": "Transformer les résultats en logiciels maintenables et en interfaces qui rendent la prochaine action évidente."
+    }
+  },
   "futureSections": {
-    "eyebrow": "Structure de la phase 2A",
-    "title": "Sections en cours",
-    "description": "La navigation est fonctionnelle dès maintenant. Chaque destination sera remplacée par sa section complète dans la phase dédiée.",
+    "eyebrow": "Feuille de route",
+    "title": "Prochaines sections",
+    "description": "La section À propos est en ligne. Chaque destination restante sera remplacée par sa section complète dans la phase dédiée.",
     "note": "Ces ancres temporaires permettent à chaque lien de navigation et à chaque bouton d'action de fonctionner pendant le développement. Ce contenu n'est pas définitif.",
     "items": {
-      "about": {
-        "title": "À propos",
-        "description": "Parcours, forces et profil linguistique."
-      },
       "arsenal": {
         "title": "Arsenal",
         "description": "Outils, langages et environnements techniques."

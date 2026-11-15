@@ -55,16 +55,49 @@
       "react": "REACT"
     }
   },
+  "about": {
+    "eyebrow": "01 — Profile",
+    "title": "I work where networks, security and software meet.",
+    "intro": "I'm Ahmed Oukhchine, a software engineering student based in Nador, Morocco. My work sits where network supervision, cybersecurity and full-stack development overlap: reading infrastructure signals, testing where systems can fail, and building software that makes the result usable.",
+    "background": "I'm completing a DUT in Software Engineering and Cybersecurity at EST Nador (2024–2026), after a baccalaureate in Physical Sciences and Chemistry. My two-month SIREN project focused on network supervision, and I also completed a one-month web development internship at Marchica Lagoon Development Agency.",
+    "principles": "I value autonomy, critical thinking, teamwork and adaptability — the qualities I rely on when a network misbehaves, a test challenges an assumption, or a project needs a clear next step.",
+    "strengthsLabel": "Working strengths",
+    "cta": "Explore the technical arsenal",
+    "strengths": {
+      "autonomy": "Autonomy",
+      "criticalThinking": "Critical thinking",
+      "teamwork": "Teamwork",
+      "adaptability": "Adaptability"
+    },
+    "panel": {
+      "eyebrow": "Profile dossier / 01",
+      "monogram": "AO",
+      "locationLabel": "Based in",
+      "location": "Nador, Morocco",
+      "educationLabel": "Education",
+      "education": "EST Nador · DUT Software Engineering and Cybersecurity · 2024–2026",
+      "languagesLabel": "Languages",
+      "languages": "Arabic (native) · English (good) · French (intermediate)",
+      "focusLabel": "Focus",
+      "focus": "Network supervision · SOC operations · Secure software"
+    },
+    "approach": {
+      "eyebrow": "How I work",
+      "title": "Observe. Test. Build.",
+      "observeTitle": "Observe",
+      "observeText": "Start with telemetry: ICMP, SNMP and network availability before drawing conclusions.",
+      "testTitle": "Test",
+      "testText": "Validate assumptions with controlled security testing, then document what breaks.",
+      "buildTitle": "Build",
+      "buildText": "Turn findings into maintainable software and interfaces that make the next action clear."
+    }
+  },
   "futureSections": {
-    "eyebrow": "Phase 2A scaffold",
-    "title": "Sections in progress",
-    "description": "Navigation is functional now. Each destination is replaced by its full section in the dedicated phase.",
+    "eyebrow": "Roadmap",
+    "title": "Sections coming next",
+    "description": "The About section is live. Each remaining destination will be replaced by its full section in the dedicated phase.",
     "note": "These placeholder anchors exist so every navigation link and CTA works during development. They are not final content.",
     "items": {
-      "about": {
-        "title": "About",
-        "description": "Background, strengths and language profile."
-      },
       "arsenal": {
         "title": "Arsenal",
         "description": "Tools, languages and technical environments."
