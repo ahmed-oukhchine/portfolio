@@ -2,9 +2,9 @@
 
 Last updated: 15 November 2026
 
-**Current phase:** Phase 2A — Visual Foundation, Navigation & Hero Layout (implemented, published for review)
-**Next phase:** Phase 2B — Hero Animations & Visual Effects (blocked until explicit Phase 2A approval)
-**Git:** Phase 1 committed as `0e4e15f`. Phase 2A is committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 2B remains blocked until approval.
+**Current phase:** Phase 2B — Hero Animations & Visual Effects (implemented, published for review)
+**Next phase:** Phase 3 — About (blocked until explicit Phase 2B approval)
+**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 3 remains blocked until approval.
 
 ---
 
@@ -14,9 +14,9 @@ Last updated: 15 November 2026
 | --- | --- | --- |
 | 0 — Project Analysis & Planning | Analysis completed; design direction approved | The instruction to continue to Phase 2 is treated as approval of the Phase 0 direction. ArtCraft visual reference is still missing. |
 | 1 — Project Initialization | Approved and committed | Commit `0e4e15f`. The design system is locked. |
-| 2A — Visual Foundation, Navigation & Hero | Implemented; published for review | Navigation, hero layout, mobile menu, responsive behavior, conceptual network visual and placeholder anchors. Pushed to GitHub; Phase 2B remains blocked. |
-| 2B — Hero Animations & Visual Effects | Blocked | Starts only after Phase 2A approval. |
-| 3–11 | Not started | Follow the agreed roadmap. |
+| 2A — Visual Foundation, Navigation & Hero | Approved and published | Navigation, hero layout, mobile menu, responsive behavior, conceptual network visual and placeholder anchors. Commit `57cd3b9`. |
+| 2B — Hero Animations & Visual Effects | Implemented; published for review | Staged hero entrance, orbital rings, signal pulses, scanner sweep, pointer parallax, telemetry ping and reduced-motion fallbacks. |
+| 3–11 | Not started | Follow the agreed roadmap. Phase 3 starts after Phase 2B approval. |
 
 ---
 
@@ -267,7 +267,7 @@ npm.cmd run build
 
 ### Status
 
-Implemented and published at the owner's request. Phase 2B remains blocked until explicit approval.
+Approved by the owner on 15 November 2026 and published. Phase 2B started after that approval.
 
 ### What was implemented
 
@@ -357,9 +357,87 @@ No dependencies were added in Phase 2A.
 - The mobile menu does not trap focus or declare `aria-modal`; this belongs to the Phase 9 accessibility audit.
 - On phones, the language switch is inside the mobile menu rather than the header.
 - The header tagline is hidden from 1024 to 1279 px to prevent truncation.
-- The hero visual is static until Phase 2B.
+- The hero visual was static in Phase 2A; motion was added in Phase 2B.
 - French copy still needs the owner's review.
-- Phase 2A is committed and pushed; Phase 2B remains blocked until explicit approval.
+- Phase 2A is committed as `57cd3b9` and pushed.
+
+---
+
+## Phase 2B — Implementation summary
+
+### Status
+
+Implemented, verified and published at the owner's request. Phase 3 remains blocked until explicit Phase 2B approval.
+
+### What was implemented
+
+- Hero entrance choreography with Framer Motion variants:
+  - eyebrow, headline, subtitle and CTAs enter in a staggered sequence;
+  - the location, education and language details follow with a shorter stagger;
+  - the visual fades in and its internal elements enter around it.
+- Ambient hero motion:
+  - two large background glows drift slowly in opposite directions;
+  - the top hairline breathes between two opacity levels.
+- Animated network visual:
+  - four concentric rings; the outer dashed ring rotates slowly;
+  - cyan and violet satellites orbit at different speeds and directions;
+  - all five nodes enter in sequence and float gently;
+  - five signal pulses travel from the hub to each node on a loop;
+  - the hub emits a soft sonar ring and its dashed inner ring rotates;
+  - a thin scanner line sweeps across the map;
+  - the footer status dot emits a telemetry ping.
+- Pointer parallax on the visual, limited to 3–4° with spring damping; it resets when the pointer leaves.
+- Full `prefers-reduced-motion` fallback:
+  - no JS ambient loops, entrance offsets, travel pulses, scanner or ping;
+  - all hero content renders visible and static;
+  - the existing CSS animation guard still stops the badge pulse.
+- No copy changes and no new i18n keys: English and French remain aligned at 56 keys.
+- No new dependencies.
+
+### Files created / modified
+
+**Modified**
+
+- `src/components/hero/Hero.jsx` — staged copy entrance, drifting background glows, breathing hairline and staggered details strip.
+- `src/components/hero/HeroVisual.jsx` — orbital rings, signal pulses, scanner sweep, hub sonar, node float, pointer parallax, status ping and reduced-motion logic.
+- `PROJECT_STATUS.md` — Phase 2B status and verification.
+- `README.md` — current status line.
+
+No files were created or deleted. Dependency versions are unchanged.
+
+### Technical decisions
+
+- **The entrance runs once on mount, not `whileInView`.** The hero is already on screen at page load, so an in-view trigger would either fire immediately or leave content hidden if the threshold were missed.
+- **Reduced motion is gated in JavaScript, not only CSS.** The global CSS rule stops CSS keyframes, but it cannot cancel Framer Motion's requestAnimationFrame loops. Every ambient loop and pulse is conditionally omitted when `useReducedMotion()` is true.
+- **Ambient motion uses transforms and opacity.** Ring rotation, node float, parallax and pulses are composited transforms; the only exception is the single 1px scanner line, which animates `top` across the visual.
+- **Pointer parallax is mouse-only.** It checks `event.pointerType`, so touch scrolling is unaffected, and the tilt resets on pointer leave.
+- **Decorative motion is hidden from assistive technology.** Rings, line work, pulses, scanner and ping are inside `aria-hidden` regions; the translated node labels remain readable.
+- **The design system is unchanged.** No colors, typography tokens, spacing system or locked Phase 1 conventions were modified.
+
+### Verification performed
+
+- `npm run check:i18n` — passed: **56 keys aligned** across `en` and `fr`.
+- `npm run lint` — passed with no errors or warnings.
+- `npm run build` — passed.
+  - CSS: 39.32 kB (7.92 kB gzip)
+  - JS: 458.11 kB (146.13 kB gzip)
+- Headless Brave (Chromium 157) + Chrome DevTools Protocol:
+  - 320, 390, 768, 1024, 1280 and 1440 px: no horizontal overflow; the headline reaches full opacity and no transform after the entrance.
+  - Motion sampled 700 ms apart: ring rotation, node float and hub halo all changed; five signal pulses and the footer status ping were present.
+  - Pointer moved into the visual: the visual tilted in 3D; moving away returned it to near identity.
+  - Language switch EN → FR updated `<html lang>`, the headline and `portfolio-language`; every navigation target still exists.
+  - Reduced-motion emulation: `matchMedia` true, headline visible with no transform, ring/node transforms `none` and unchanged over time, zero pulses, zero inline opacity-0 elements.
+  - Console: no runtime errors, warnings or failed network requests.
+  - Screenshots reviewed at 320, 390, 768 and 1440 px in English, plus French desktop and reduced-motion desktop. Node labels do not overlap at 320 or 768 px.
+
+### Known issues / limitations
+
+- Ambient loops continue while the hero is mounted, even when scrolled out of view. They are slow and subtle; pausing them offscreen is a candidate for the Phase 8 polish if it matters on low-power devices.
+- Pointer parallax is intentionally desktop/mouse only.
+- The scanner animates `top` on one thin element; every other loop is transform/opacity based.
+- Hero motion is decorative and changes no content or layout semantics.
+- French copy still needs the owner's review; Phase 2B added no new strings.
+- Phase 2B is committed and pushed; Phase 3 remains blocked until explicit approval.
 
 ---
 
@@ -398,14 +476,14 @@ The headline is currently **“Je lis le réseau. Je construis la défense.”**
 
 ## Approval requested
 
-Phase 2A is implemented and published at **https://github.com/ahmed-oukhchine/portfolio** for review. The development server is running at **http://127.0.0.1:5173** (French: **http://127.0.0.1:5173/?lng=fr**).
+Phase 2B is implemented, verified and published at **https://github.com/ahmed-oukhchine/portfolio** for review. The development server is running at **http://127.0.0.1:5173** (French: **http://127.0.0.1:5173/?lng=fr**).
 
 Please review:
 
-1. The fixed header, desktop navigation and language/CTA controls at desktop widths.
-2. The hero layout, headline, details strip and conceptual network visual.
-3. The mobile header and full-height mobile menu at phone/tablet widths.
-4. The placeholder anchor cards — they are scaffolding, not final content.
-5. The French copy listed above.
+1. Reload the home page and watch the hero entrance sequence.
+2. Let the network visual run: orbiting rings, signal pulses, scanner sweep and hub sonar.
+3. Move the pointer across the visual on a desktop to feel the parallax; confirm it resets when you leave.
+4. Test it at phone and tablet widths, and with “reduce motion” enabled in your OS.
+5. Review the French copy listed above; Phase 2B added no strings.
 
-Reply with **“Approved”** (or “Looks good” / “Continue”) to begin **Phase 2B — Hero Animations & Visual Effects**. If anything should change, tell me and I will address it in a follow-up commit while staying in Phase 2A.
+Reply with **“Approved”** (or “Looks good” / “Continue”) to begin **Phase 3 — About**. If anything should change, tell me and I will address it in a follow-up commit while staying in Phase 2B.

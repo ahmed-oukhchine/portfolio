@@ -6,7 +6,7 @@ Built with **React 19 + Vite 8 + Tailwind CSS 4 + Framer Motion + react-i18next*
 
 Repository: **https://github.com/ahmed-oukhchine/portfolio**
 
-> Current status: **Phase 2A — Visual Foundation, Navigation & Hero Layout**, implemented, committed and pushed for review. The header, desktop navigation, mobile menu, hero and placeholder section anchors are in place. Hero motion arrives in Phase 2B.
+> Current status: **Phase 2B — Hero Animations & Visual Effects**, implemented, committed and pushed for review. The hero now has a staged entrance, orbiting network rings, traveling signal pulses, a scanner sweep, pointer parallax and a full reduced-motion fallback. Phase 3 (About) starts after approval.
 
 ## Requirements
 
