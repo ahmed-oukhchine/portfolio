@@ -4,7 +4,7 @@ Last updated: 15 November 2026
 
 **Current phase:** Phase 2B — Hero Animations & Visual Effects (implemented, published for review)
 **Next phase:** Phase 3 — About (blocked until explicit Phase 2B approval)
-**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 3 remains blocked until approval.
+**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`. Pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 3 remains blocked until approval.
 
 ---
 
@@ -367,7 +367,7 @@ No dependencies were added in Phase 2A.
 
 ### Status
 
-Implemented, verified and published at the owner's request. Phase 3 remains blocked until explicit Phase 2B approval.
+Implemented, verified and published at the owner's request. Published as `f532532`, then merged with the owner's remote README revision `1ac1d52` as `640d5a1`. Phase 3 remains blocked until explicit Phase 2B approval.
 
 ### What was implemented
 
@@ -401,7 +401,7 @@ Implemented, verified and published at the owner's request. Phase 3 remains bloc
 - `src/components/hero/Hero.jsx` — staged copy entrance, drifting background glows, breathing hairline and staggered details strip.
 - `src/components/hero/HeroVisual.jsx` — orbital rings, signal pulses, scanner sweep, hub sonar, node float, pointer parallax, status ping and reduced-motion logic.
 - `PROJECT_STATUS.md` — Phase 2B status and verification.
-- `README.md` — current status line.
+- `README.md` — current status line in the Phase 2B commit. The owner's later remote revision (`1ac1d52`) reduced the README to its title and was preserved in the publication merge.
 
 No files were created or deleted. Dependency versions are unchanged.
 
@@ -437,6 +437,7 @@ No files were created or deleted. Dependency versions are unchanged.
 - The scanner animates `top` on one thin element; every other loop is transform/opacity based.
 - Hero motion is decorative and changes no content or layout semantics.
 - French copy still needs the owner's review; Phase 2B added no new strings.
+- The owner's remote README revision (`1ac1d52`) replaced the long project README with a title-only version; it is preserved. The detailed README remains in Git history and can be restored on request.
 - Phase 2B is committed and pushed; Phase 3 remains blocked until explicit approval.
 
 ---
