@@ -4,7 +4,7 @@ Last updated: 15 November 2026
 
 **Current phase:** Phase 3 — About (implemented, published for review)
 **Next phase:** Phase 4 — Technical Arsenal (blocked until explicit Phase 3 approval)
-**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`. Phase 3 committed and pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 4 remains blocked until approval.
+**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`, Phase 3 `d6a1867`. Pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 4 remains blocked until approval.
 
 ---
 
@@ -447,7 +447,7 @@ No files were created or deleted. Dependency versions are unchanged.
 
 ### Status
 
-Implemented, verified and published at the owner's request. Phase 4 remains blocked until explicit Phase 3 approval.
+Implemented, verified and published at the owner's request. Published as `d6a1867`. Phase 4 remains blocked until explicit Phase 3 approval.
 
 ### What was implemented
 
