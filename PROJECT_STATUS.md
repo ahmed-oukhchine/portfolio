@@ -1,12 +1,46 @@
 # PROJECT STATUS — Ahmed Oukhchine Portfolio
 
-Last updated: 15 November 2026
+Last updated: 25 November 2026
 
-**Current phase:** Phase 3 — About (implemented, published for review)
-**Next phase:** Phase 4 — Technical Arsenal (blocked until explicit Phase 3 approval)
-**Git:** Phase 1 `0e4e15f`, Phase 2A `57cd3b9`, Phase 2B `f532532`, publication merge `640d5a1`, Phase 3 `d6a1867`. Pushed to https://github.com/ahmed-oukhchine/portfolio. Phase 4 remains blocked until approval.
+**Current state:** the site has been redesigned as an analyst's console (the "SOC console" redesign below). It replaces the phased layout that Phase 1–3 produced. That redesign is complete and has been through a cleanup pass. **It is not committed yet.**
+**Git:** last commit is Phase 3 `d6a1867`. Everything since is uncommitted work in progress.
 
 ---
+
+## SOC console redesign (November 2026)
+
+The whole page was rebuilt around SOC work. See README.md for what each section does and how to edit content.
+
+- **Intro:** a WebGL "signal from noise" sequence that lands the name on the hero title. It plays on every visit, can be skipped, and is never shown with reduced motion.
+- **Sections:** hero with a 3D analyst badge; whoami (workflow in kinetic type and a dossier card); case files (a pinned 3D carousel); toolkit (a service board and a WebGL constellation); event log (a journey path); contact (a WebGL globe and an escalation ticket form).
+- **Between sections:** chapter gates fly the next section's name through a hexagon tunnel. A WebGL background changes shape per section.
+- **Fallbacks:** reduced motion, no WebGL or weak devices, and phones each get simpler, complete versions.
+
+### Cleanup pass (25 November 2026)
+
+- 48 source files from the old site were archived to `reference/old-site.zip` (gitignored) and removed from `src/`.
+- Unused packages were uninstalled: `@react-three/fiber`, `@react-three/drei`, `framer-motion`, `@fontsource-variable/space-grotesk`.
+- Unused styles were pruned: about 110 dead rules plus orphan comments. Unused translation keys were removed (440 → 271, EN and FR still aligned).
+- Old backups (`perority/`, `perority.zip`, `src.zip`, `prototypes/`) were moved to `reference/backups/` (gitignored).
+- Added a link-preview image (`public/og-image.png`), Open Graph and Twitter tags, Person structured data and a no-JavaScript fallback.
+- Added `.env.example` for the contact form endpoint.
+- Accessibility: axe-core reports no violations in either theme. Contrast tokens were adjusted (dark `--color-dim`, light `--color-primary`). Tabbing through the case reel now brings the focused case to the centre.
+
+### Still open
+
+1. **Email spelling:** the site uses `ahmed.oukhchine1@gmail.com`; the PDF CV says `ahmed.oukchine1@gmail.com`. Confirm which is right.
+2. **Formspree endpoint:** not set, so the contact ticket currently opens the visitor's email app.
+3. **Final site address:** once known, make `og:image` absolute and add a canonical link (see README, Deploying).
+4. **Project details:** the academic, fast-food and dual-interface projects still show "full case file coming soon"; GitHub links and screenshots are still missing.
+5. **Phone and LinkedIn:** not shown; add them in `src/data/contact.js` if wanted.
+6. **French copy:** needs a review by a native speaker.
+7. **Commit:** the redesign needs committing, on a branch first if preferred.
+
+---
+
+## History: the phased build (Phases 0–3)
+
+The sections below record the original phased plan, kept for reference. Their "approval requested" notes and placeholder list are superseded by **Still open** above.
 
 ## Phase tracker
 
@@ -36,7 +70,7 @@ Last updated: 15 November 2026
 - **Positioning:** SOC Analyst N1 / Cybersecurity
 - **Location:** Nador, Morocco
 - **Email:** `ahmed.oukhchine1@gmail.com` — the PDF CV spells it `ahmed.oukchine1@gmail.com`, but the professional banner in the parent folder uses the `oukhchine` spelling, consistent with the name and GitHub handle. Please confirm before Phase 7.
-- **Phone:** +212 695 244 519 (public display to confirm)
+- **Phone:** kept private (not shown on the site)
 - **GitHub:** github.com/ahmed-oukhchine
 - **Technical skills:** ICMP, SNMP, network availability monitoring, network topology, Kali Linux, Nmap, Metasploit, Wireshark, OWASP ZAP, JavaScript, Python, Java, PHP, React.js, Node.js, Express.js, Laravel, Git/GitHub, Docker, Postman, Windows Server, Linux
 - **Experience:** SIREN network supervision project (2 months); Web Developer Intern at Marchica Lagoon Development Agency (1 month)
@@ -533,7 +567,7 @@ Implemented, verified and published at the owner's request. Published as `d6a186
 
 1. **ArtCraft screenshot** — not found. Please provide the file path or upload it.
 2. **CV email spelling** — the PDF CV says `ahmed.oukchine1@gmail.com`; the banner uses `ahmed.oukhchine1@gmail.com`. Confirm which one is correct.
-3. **Phone number** — the CV and banner contain `+212 695 244 519`. Confirm whether it should be public on the website.
+3. **Phone number** — kept off the site. Add it to `src/data/contact.js` only if you decide to publish it.
 4. **LinkedIn URL** — not provided.
 5. **GitHub project URLs** — only the profile URL is in the CV. Need verified URLs for SIREN, Digital Banking, Odoo module, HR system and academic projects.
 6. **Project screenshots / demos** — none supplied. Placeholders will be used in Phases 5A–5B unless provided.

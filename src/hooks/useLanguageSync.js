@@ -8,11 +8,11 @@ export function useLanguageSync() {
     const applyLanguage = () => {
       const language = i18n.resolvedLanguage || i18n.language || 'en'
       document.documentElement.lang = language.startsWith('fr') ? 'fr' : 'en'
-      document.title = i18n.t('meta.title')
+      document.title = i18n.t('soc.meta.title')
 
       const description = document.querySelector('meta[name="description"]')
       if (description) {
-        description.setAttribute('content', i18n.t('meta.description'))
+        description.setAttribute('content', i18n.t('soc.meta.description'))
       }
     }
 

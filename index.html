@@ -1,18 +1,92 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05080f" />
-    <meta
-      name="description"
-      content="Portfolio of Ahmed Oukhchine, a cybersecurity and network supervision specialist focused on SOC operations, infrastructure monitoring and secure software."
-    />
-    <title>Ahmed Oukhchine — Cybersecurity &amp; Network Supervision</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="color-scheme" content="dark light" />
+  <meta
+          name="description"
+          content="Portfolio of Ahmed Oukhchine, a software engineering and cybersecurity student looking for an entry-level SOC Analyst N1 role: network monitoring, alerting, security testing."
+  />
+  <meta name="author" content="Ahmed Oukhchine" />
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X…). Once the site has its
+       final address, make og:image absolute (https://…/og-image.png): some
+       platforms ignore relative image URLs. -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Ahmed Oukhchine" />
+  <meta property="og:title" content="Ahmed Oukhchine — SOC Analyst N1 · Cybersecurity" />
+  <meta
+          property="og:description"
+          content="Software engineering and cybersecurity student from Nador, Morocco, looking for a first SOC Analyst N1 role."
+  />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ahmed Oukhchine — SOC Analyst N1 · Cybersecurity, Nador, Morocco" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Who this site is about, for search engines. -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ahmed Oukhchine",
+      "jobTitle": "SOC Analyst N1 (entry level)",
+      "address": { "@type": "PostalAddress", "addressLocality": "Nador", "addressCountry": "MA" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "EST Nador" },
+      "knowsLanguage": ["ar", "en", "fr"],
+      "sameAs": ["https://github.com/ahmed-oukhchine"]
+    }
+  </script>
+  <script>
+    /* Set the theme before the first paint: the device's theme, unless the
+       visitor pressed the theme button during this visit (kept per tab). */
+    (function () {
+      var theme
+      try {
+        localStorage.removeItem('portfolio:theme') /* older versions remembered it for good */
+        theme = sessionStorage.getItem('portfolio:theme')
+      } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      }
+      document.documentElement.dataset.theme = theme
+      /* The intro opens the site on every visit (never with reduced motion),
+         from the top of the page, where the name lands on the hero title. */
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.dataset.intro = 'running'
+          if (!location.hash) {
+            history.scrollRestoration = 'manual'
+            window.scrollTo(0, 0)
+          }
+        }
+      } catch (e) {}
+      if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f5f9')
+    })()
+  </script>
+  <style>
+    /* Until the intro draws, cover the page so it does not flash first. */
+    html[data-intro='running']::after { content: ''; position: fixed; inset: 0; z-index: 150; background: #070b14; }
+    html[data-theme='light'][data-intro='running']::after { background: #eef2f7; }
+  </style>
+  <title>Ahmed Oukhchine — SOC Analyst N1 · Cybersecurity</title>
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+  <div style="position: fixed; inset: 0; background: #070b14">
+    <p style="max-width: 560px; margin: 15vh auto; padding: 0 20px; font: 16px/1.6 system-ui, sans-serif; color: #e6ecf5">
+      This portfolio needs JavaScript. You can reach Ahmed Oukhchine at
+      <a href="https://github.com/ahmed-oukhchine" style="color: #22b8cf">github.com/ahmed-oukhchine</a>.
+    </p>
+  </div>
+</noscript>
+<script type="module" src="/src/main.jsx"></script>
+</body>
 </html>

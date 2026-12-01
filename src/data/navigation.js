@@ -1,8 +1,9 @@
+// Section ids stay stable across redesigns so shared links keep working.
 export const navigationLinks = [
-  { href: '#home', labelKey: 'nav.home' },
-  { href: '#about', labelKey: 'nav.about' },
-  { href: '#arsenal', labelKey: 'nav.arsenal' },
-  { href: '#projects', labelKey: 'nav.projects' },
-  { href: '#experience', labelKey: 'nav.experience' },
-  { href: '#contact', labelKey: 'nav.contact' },
+  { href: '#home', labelKey: 'soc.nav.home' },
+  { href: '#about', labelKey: 'soc.nav.about' },
+  { href: '#projects', labelKey: 'soc.nav.projects' },
+  { href: '#arsenal', labelKey: 'soc.nav.arsenal' },
+  { href: '#experience', labelKey: 'soc.nav.experience' },
+  { href: '#contact', labelKey: 'soc.nav.contact' },
 ]

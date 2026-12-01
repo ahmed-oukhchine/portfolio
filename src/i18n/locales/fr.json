@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "Ahmed Oukhchine — Cybersécurité et supervision réseau",
-    "description": "Portfolio d'Ahmed Oukhchine, spécialisé en cybersécurité et supervision réseau, orienté opérations SOC, surveillance d'infrastructure et logiciels sécurisés."
+    "title": "Ahmed Oukhchine — Cybersécurité et supervision réseau"
   },
   "common": {
     "brandName": "Ahmed Oukhchine",
@@ -15,105 +14,494 @@
     "french": "Français",
     "switchTo": "Passer la langue en {{language}}",
     "skipToContent": "Aller au contenu principal",
-    "primaryNavigation": "Navigation principale",
-    "openMenu": "Ouvrir le menu de navigation",
-    "closeMenu": "Fermer le menu de navigation",
-    "phaseLabel": "Phase {{number}}"
-  },
-  "nav": {
-    "home": "Accueil",
-    "about": "À propos",
-    "arsenal": "Arsenal",
-    "projects": "Projets",
-    "experience": "Parcours",
-    "contact": "Contact",
-    "cta": "Me contacter"
+    "primaryNavigation": "Navigation principale"
   },
   "hero": {
-    "eyebrow": "Cybersécurité · Supervision réseau",
-    "title": "Je lis le réseau. Je construis la défense.",
-    "subtitle": "Étudiant en ingénierie logicielle spécialisé en cybersécurité et supervision réseau. Je transforme la télémétrie ICMP/SNMP, les tests de sécurité et le développement full-stack en opérations claires et fiables.",
-    "primaryCta": "Découvrir mes projets",
-    "secondaryCta": "Échangeons",
-    "details": {
-      "locationLabel": "Basé à",
-      "location": "Nador, Maroc",
-      "educationLabel": "Formation",
-      "education": "EST Nador · DUT 2024–2026",
-      "languagesLabel": "Langues",
-      "languages": "Arabe · Anglais · Français"
-    },
-    "visualMeta": "Carte réseau / 01",
-    "visualStatus": "Chemin du signal",
-    "visualLabel": "Cartographie réseau conceptuelle",
-    "visualFooter": "Supervision · Alertes · Analyse",
-    "visualNodes": {
-      "siren": "SIREN",
-      "icmp": "ICMP",
-      "snmp": "SNMP",
-      "soc": "SOC",
-      "react": "REACT"
-    }
+    "title": "Je lis le réseau. Je construis la défense."
   },
   "about": {
-    "eyebrow": "01 — Profil",
     "title": "Je travaille là où les réseaux, la sécurité et le logiciel se rencontrent.",
     "intro": "Je suis Ahmed Oukhchine, étudiant en ingénierie logicielle basé à Nador, au Maroc. Mon travail se situe à l'intersection de la supervision réseau, de la cybersécurité et du développement full-stack : lire les signaux d'une infrastructure, tester ses points de défaillance et construire des logiciels qui rendent le résultat exploitable.",
-    "background": "Je prépare un DUT en génie logiciel et cybersécurité à l'EST Nador (2024–2026), après un baccalauréat en sciences physiques et chimie. Mon projet SIREN, mené sur deux mois, portait sur la supervision réseau ; j'ai également effectué un stage d'un mois en développement web à l'Agence de développement de la lagune de Marchica.",
-    "principles": "Je valorise l'autonomie, l'esprit critique, le travail d'équipe et l'adaptabilité — des qualités que je mobilise lorsqu'un réseau dysfonctionne, qu'un test remet une hypothèse en question ou qu'un projet a besoin d'une prochaine étape claire.",
-    "strengthsLabel": "Points forts",
-    "cta": "Explorer l'arsenal technique",
     "strengths": {
       "autonomy": "Autonomie",
       "criticalThinking": "Esprit critique",
       "teamwork": "Travail d'équipe",
       "adaptability": "Adaptabilité"
     },
-    "panel": {
-      "eyebrow": "Dossier de profil / 01",
-      "monogram": "AO",
-      "locationLabel": "Basé à",
-      "location": "Nador, Maroc",
-      "educationLabel": "Formation",
-      "education": "EST Nador · DUT Génie logiciel et cybersécurité · 2024–2026",
-      "languagesLabel": "Langues",
-      "languages": "Arabe (maternelle) · Anglais (bon niveau) · Français (intermédiaire)",
-      "focusLabel": "Axes",
-      "focus": "Supervision réseau · Opérations SOC · Logiciels sécurisés"
-    },
     "approach": {
-      "eyebrow": "Ma méthode",
-      "title": "Observer. Tester. Construire.",
-      "observeTitle": "Observer",
-      "observeText": "Commencer par la télémétrie : ICMP, SNMP et disponibilité réseau avant toute conclusion.",
-      "testTitle": "Tester",
-      "testText": "Valider les hypothèses par des tests de sécurité contrôlés, puis documenter ce qui casse.",
-      "buildTitle": "Construire",
-      "buildText": "Transformer les résultats en logiciels maintenables et en interfaces qui rendent la prochaine action évidente."
+      "title": "Observer. Tester. Construire."
+    }
+  },
+  "arsenal": {
+    "title": "Les outils que j'utilise en réseau, en sécurité et en code.",
+    "categories": {
+      "networkMonitoring": {
+        "title": "Supervision réseau",
+        "description": "Lire les signaux de disponibilité et de topologie d'une infrastructure en production."
+      },
+      "cybersecurity": {
+        "title": "Outils de cybersécurité",
+        "description": "Reconnaissance, analyse du trafic et tests de sécurité contrôlés."
+      },
+      "languages": {
+        "title": "Langages de programmation",
+        "description": "Langages pour le scripting, les back-ends et les applications web."
+      },
+      "frameworks": {
+        "title": "Frameworks & développement",
+        "description": "Frameworks front-end et back-end pour le développement full-stack."
+      },
+      "tools": {
+        "title": "Outils & environnements",
+        "description": "Gestion de versions, conteneurs, tests d'API et systèmes d'exploitation."
+      }
+    },
+    "items": {
+      "availability": "Supervision de la disponibilité",
+      "topology": "Topologie réseau"
+    }
+  },
+  "projects": {
+    "title": "Une sélection de réalisations, à commencer par SIREN.",
+    "others": {
+      "title": "Sécurité, intégrité et workflow",
+      "items": {
+        "banking": {
+          "summary": "Une plateforme de banque digitale dont l'authentification JWT sous Spring Boot a été auditée avec Nmap.",
+          "features": {
+            "authentication": {
+              "title": "Authentification JWT"
+            },
+            "audit": {
+              "title": "Audit de sécurité avec Nmap"
+            }
+          }
+        },
+        "odoo": {
+          "summary": "Un module Odoo qui journalise les événements côté serveur pour détecter les modifications non autorisées de factures.",
+          "features": {
+            "logging": {
+              "title": "Journalisation côté serveur"
+            },
+            "detection": {
+              "title": "Détection de factures non autorisées"
+            }
+          }
+        },
+        "hr": {
+          "summary": "Un système de workflow RH développé en PHP.",
+          "features": {
+            "workflow": {
+              "title": "Gestion des workflows RH"
+            }
+          }
+        }
+      },
+      "academic": {
+        "title": "Autres projets académiques"
+      }
+    },
+    "siren": {
+      "name": "SIREN",
+      "subtitle": "Système de supervision réseau",
+      "summary": "Une plateforme de supervision réseau qui suit la disponibilité des équipements via ICMP et SNMP et déclenche des alertes automatiques en cas de panne.",
+      "topology": {
+        "devices": {
+          "router": "Routeur",
+          "switch": "Commutateur",
+          "server": "Serveur",
+          "accessPoint": "Point d'accès",
+          "workstation": "Poste de travail"
+        }
+      },
+      "case": {
+        "title": "SIREN — Système de supervision réseau",
+        "features": {
+          "availability": {
+            "title": "Suivi de disponibilité ICMP / SNMP"
+          },
+          "alerts": {
+            "title": "Alertes automatiques de panne"
+          }
+        }
+      }
+    }
+  },
+  "experience": {
+    "title": "Où je l'ai appliqué, et où je l'ai appris.",
+    "intro": "Une courte chronologie de mes expériences pratiques et de mon parcours académique.",
+    "viewCase": "Lire l'étude de cas SIREN",
+    "items": {
+      "siren": {
+        "title": "SIREN — Projet de fin d'études en supervision réseau",
+        "org": "Province de Nador",
+        "period": "2 mois",
+        "summary": "J'ai développé une plateforme de supervision réseau qui suit la disponibilité des équipements via ICMP et SNMP et déclenche des alertes automatiques en cas de panne."
+      },
+      "marchica": {
+        "title": "Stagiaire développeur web",
+        "org": "Agence de développement de la lagune de Marchica",
+        "period": "1 mois",
+        "summary": "J'ai développé un système de workflow RH en PHP."
+      },
+      "dut": {
+        "title": "DUT en génie logiciel et cybersécurité",
+        "org": "EST Nador",
+        "period": "2024 – 2026",
+        "summary": "Diplôme de deux ans associant génie logiciel et cybersécurité."
+      },
+      "bac": {
+        "title": "Baccalauréat en sciences physiques et chimie",
+        "org": "Lycée Zone Industrielle",
+        "period": "2024"
+      }
+    }
+  },
+  "contact": {
+    "title": "Parlons sécurité, réseaux et logiciel.",
+    "locationValue": "Nador, Maroc",
+    "channels": {
+      "email": "E-mail",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "phone": "Téléphone",
+      "location": "Localisation"
+    },
+    "form": {
+      "title": "Envoyer un message",
+      "name": "Nom",
+      "email": "E-mail",
+      "message": "Message",
+      "sending": "Envoi…",
+      "privacy": "Vos informations servent uniquement à vous répondre.",
+      "success": "Merci, votre message a bien été envoyé. Je vous répondrai rapidement.",
+      "error": "Une erreur s'est produite. Réessayez ou écrivez-moi directement à {{email}}.",
+      "mailto": "Votre application de messagerie devrait s'ouvrir avec le message prêt à être envoyé. Sinon, écrivez à {{email}}.",
+      "mailSubject": "Contact depuis le portfolio : {{name}}"
     }
   },
   "futureSections": {
-    "eyebrow": "Feuille de route",
     "title": "Prochaines sections",
-    "description": "La section À propos est en ligne. Chaque destination restante sera remplacée par sa section complète dans la phase dédiée.",
-    "note": "Ces ancres temporaires permettent à chaque lien de navigation et à chaque bouton d'action de fonctionner pendant le développement. Ce contenu n'est pas définitif.",
     "items": {
-      "arsenal": {
-        "title": "Arsenal",
-        "description": "Outils, langages et environnements techniques."
-      },
-      "projects": {
-        "title": "Projets",
-        "description": "SIREN et études de cas sélectionnées."
-      },
       "experience": {
-        "title": "Parcours",
-        "description": "Stage, formation et contexte académique."
+        "title": "Parcours"
       },
       "contact": {
-        "title": "Contact",
-        "description": "E-mail, liens et formulaire de contact."
+        "title": "Contact"
       }
+    }
+  },
+  "ux": {
+    "terminal": {
+      "title": "Terminal",
+      "close": "Fermer le terminal",
+      "input": "Commande du terminal",
+      "welcome": "Shell sécurisé vers ahmed-oukhchine.dev. Tapez help pour la liste des commandes.",
+      "unknown": "commande introuvable : {{command}}. Tapez help.",
+      "help": "Commandes",
+      "sections": "Sections",
+      "going": "Ouverture de {{section}}…",
+      "noSection": "Section inconnue : {{section}}",
+      "language": "Langue : {{language}}.",
+      "sudo": "Bien essayé. Les droits se méritent, ils ne s’élèvent pas. Essayez : contact",
+      "contactLines": "E-mail : {{email}} · GitHub : {{github}}",
+      "helpItems": {
+        "whoami": "qui je suis",
+        "skills": "mes outils",
+        "projects": "projets choisis",
+        "siren": "le projet phare",
+        "contact": "me contacter",
+        "goto": "goto <section> : aller à une section",
+        "lang": "lang <en|fr> : changer de langue",
+        "clear": "effacer l’écran",
+        "exit": "fermer le terminal"
+      }
+    },
+    "palette": {
+      "title": "Rechercher sur le site",
+      "open": "Rechercher sur le site (Ctrl K)",
+      "placeholder": "Aller à une section, ouvrir un dossier, lancer une action…",
+      "empty": "Aucun résultat pour « {{query}} ».",
+      "move": "naviguer",
+      "run": "ouvrir",
+      "groups": {
+        "sections": "Sections",
+        "cases": "Dossiers",
+        "actions": "Actions",
+        "toolkit": "Outils",
+        "reach": "Me contacter",
+        "terminal": "Terminal"
+      },
+      "copyEmail": "Copier mon e-mail",
+      "copied": "E-mail copié dans le presse-papiers",
+      "language": "Switch to English",
+      "terminal": "Ouvrir le terminal",
+      "github": "Ouvrir GitHub",
+      "ticket": "Ouvrir un ticket : {{topic}}",
+      "email": "M’écrire un e-mail",
+      "runCommand": "Lancer « {{command}} » dans le terminal",
+      "copyLink": "Copier le lien de ce portfolio",
+      "linkCopied": "Lien copié dans le presse-papiers",
+      "share": "Partager ce portfolio"
+    },
+    "away": "● 1 alerte en attente — revenez",
+    "sound": {
+      "on": "Activer les sons de l’interface",
+      "off": "Couper les sons de l’interface"
+    }
+  },
+  "soc": {
+    "meta": {
+      "title": "Ahmed Oukhchine — Analyste SOC N1 · Cybersécurité",
+      "description": "Portfolio d'Ahmed Oukhchine, étudiant en génie logiciel et cybersécurité à la recherche d'un premier poste d'analyste SOC N1 : supervision réseau, alertes, tests de sécurité."
+    },
+    "nav": {
+      "label": "Sections",
+      "home": "accueil",
+      "about": "whoami",
+      "projects": "dossiers",
+      "arsenal": "outils",
+      "experience": "journal",
+      "contact": "contact",
+      "menu": "Menu"
+    },
+    "status": "En poste · ouvert aux postes SOC N1",
+    "hero": {
+      "eyebrow": "Analyste SOC N1 · Cybersécurité",
+      "tagline": "Je surveille les signaux.",
+      "lede": "Étudiant en génie logiciel et cybersécurité. Je supervise les réseaux, je lève l'alerte quand un service tombe, je teste là où les applications cèdent, et je documente pour que la personne suivante agisse vite.",
+      "primary": "Voir mes dossiers",
+      "secondary": "M'escalader",
+      "facts": {
+        "location": "localisation",
+        "locationValue": "Nador, Maroc",
+        "education": "formation",
+        "educationValue": "DUT · EST Nador",
+        "languages": "langues",
+        "languagesValue": "AR · EN · FR"
+      },
+      "taglines": [
+        "Je surveille les signaux.",
+        "Je trie les alertes.",
+        "Je teste là où ça cède.",
+        "Je documente. J'escalade."
+      ]
+    },
+    "about": {
+      "eyebrow": "whoami",
+      "title": "Surveiller. Analyser. Documenter. Escalader.",
+      "p1": "Je suis étudiant en génie logiciel et cybersécurité à l'EST Nador, et je cherche mon premier poste d'analyste SOC N1.",
+      "p2": "Mon projet de fin d'études, SIREN, m'a appris la supervision : suivre la disponibilité en ICMP et SNMP, alerter les opérateurs quand un service tombe et produire des rapports SLA. Mes autres projets m'ont appris le côté sécurité : scanner, tester et journaliser ce qui change.",
+      "p3": "Dans un SOC, je veux surveiller les alertes, mener la première analyse, documenter clairement et escalader au bon moment.",
+      "card": {
+        "roleValue": "Analyste SOC N1 (débutant)",
+        "location": "localisation",
+        "education": "formation",
+        "educationValue": "DUT Génie logiciel et cybersécurité, EST Nador (2024–2026)",
+        "languages": "langues",
+        "languagesValue": "Arabe (natif) · Anglais (bon) · Français (intermédiaire)",
+        "strengths": "qualités"
+      },
+      "dossier": "dossier analyste",
+      "flow": {
+        "monitor": "les alertes et la disponibilité des services",
+        "analyse": "la première analyse de chaque alerte",
+        "document": "des constats écrits clairement",
+        "escalate": "au bon moment"
+      }
+    },
+    "cases": {
+      "eyebrow": "dossiers",
+      "title": "Ce que j'ai construit et testé",
+      "count": "{{count}} dossiers",
+      "filterLabel": "Filtrer les dossiers par type",
+      "filters": {
+        "all": "tous",
+        "monitoring": "supervision",
+        "security": "sécurité",
+        "integrity": "intégrité",
+        "web": "logiciel"
+      },
+      "featured": "à la une",
+      "open": "ouvrir le dossier",
+      "close": "Fermer le dossier",
+      "context": "Contexte",
+      "action": "Action",
+      "outcome": "Résultat",
+      "stack": "Technologies",
+      "pending": "Dossier complet bientôt disponible.",
+      "topology": "Illustration du concept du tableau de bord SIREN, pas son interface réelle.",
+      "types": {
+        "monitoring": "SUPERVISION",
+        "security": "SÉCURITÉ",
+        "integrity": "INTÉGRITÉ",
+        "web": "LOGICIEL"
+      },
+      "items": {
+        "siren": {
+          "title": "SIREN — Système de supervision réseau",
+          "meta": "Projet de fin d'études · Province de Nador · 2 mois",
+          "summary": "Supervision de la disponibilité de l'infrastructure en ICMP et SNMP, alertes e-mail automatiques en cas de panne, rapports SLA et tableau de bord avec topologie réseau interactive.",
+          "context": "Les opérateurs devaient voir la disponibilité de l'infrastructure et repérer rapidement les interruptions de service.",
+          "action": "Développement d'une application web qui supervise les équipements en ICMP (ping) et SNMP et envoie des notifications e-mail automatiques quand un service supervisé tombe.",
+          "outcome": "Rapports SLA exportés en PDF et Excel, et tableau de bord avec statistiques et topologie réseau interactive."
+        },
+        "banking": {
+          "title": "Plateforme bancaire digitale",
+          "meta": "Projet sélectionné",
+          "summary": "Authentification JWT et gestion des transactions, puis tests avec Nmap et Metasploit.",
+          "context": "Une application bancaire gère des comptes et de l'argent : son authentification doit tenir.",
+          "action": "Développement de l'authentification JWT et de la gestion des transactions avec Angular, Spring Boot et PostgreSQL.",
+          "outcome": "Scan et tests de l'application avec Nmap et Metasploit : scan de vulnérabilités, tests de sécurité, sécurité de l'authentification."
+        },
+        "odoo": {
+          "title": "Module Odoo d'intégrité des factures",
+          "meta": "Projet sélectionné",
+          "summary": "Journalisation côté serveur et notifications en temps réel pour signaler les modifications de factures non autorisées.",
+          "context": "Une facture ne doit pas changer sans autorisation, et une modification doit être remarquée au moment où elle a lieu.",
+          "action": "Développement d'un module Odoo avec journalisation des événements côté serveur et notifications en temps réel.",
+          "outcome": "Les modifications de factures potentiellement non autorisées peuvent être détectées en temps réel : surveillance d'intégrité et notifications."
+        },
+        "hr": {
+          "title": "Système de gestion RH",
+          "meta": "Stage · Agence pour l'Aménagement de la Lagune de Marchica · 1 mois",
+          "summary": "Dossiers des employés, suivi des présences et gestion des congés pour les processus RH internes.",
+          "context": "L'agence devait gérer les dossiers des employés, les présences et les congés au même endroit.",
+          "action": "Développement d'un système de gestion RH avec une interface responsive en PHP, Bootstrap et CSS.",
+          "outcome": "Dossiers, suivi des présences et gestion des congés au service des processus RH internes."
+        },
+        "academic": {
+          "title": "Plateforme de gestion académique",
+          "meta": "Projet logiciel",
+          "summary": "Une plateforme de gestion des modules et des filières."
+        },
+        "fastfood": {
+          "title": "Gestion de commandes fast-food",
+          "meta": "Application de bureau",
+          "summary": "Une application de bureau pour gérer les commandes d’un fast-food."
+        },
+        "dualui": {
+          "title": "Application web à double interface",
+          "meta": "Application web",
+          "summary": "Une application web avec des espaces utilisateur et administrateur séparés."
+        }
+      },
+      "files": "dossiers",
+      "scroll": "défiler",
+      "stamp": "Déclassifié",
+      "stampPending": "En cours",
+      "file": {
+        "case": "dossier",
+        "type": "type",
+        "status": "statut",
+        "documented": "documenté",
+        "inProgress": "en cours",
+        "classification": "classification : public · analyste AO",
+        "toClose": "pour fermer"
+      }
+    },
+    "toolkit": {
+      "eyebrow": "outils",
+      "title": "Les services que je fais tourner",
+      "status": "{{up}}/{{total}} services actifs",
+      "ready": "prêt",
+      "drag": "faites-la tourner",
+      "tools": "outils",
+      "running": "actif",
+      "unit": "unité",
+      "state": "état",
+      "count": "{{count}} outils",
+      "fly": "cliquez sur un nœud pour y aller"
+    },
+    "log": {
+      "eyebrow": "journal d'événements",
+      "title": "Expérience et formation",
+      "kinds": {
+        "project": "projet",
+        "intern": "stage",
+        "edu": "formation"
+      }
+    },
+    "contact": {
+      "eyebrow": "chemin d'escalade",
+      "title": "Besoin d'un analyste en poste ?",
+      "text": "Ouvert aux postes d'analyste SOC N1 et aux stages. Les messages m'arrivent directement.",
+      "channels": "Canaux directs",
+      "globe": {
+        "pin": "Nador, Maroc",
+        "hud": "canal entrant · ouvert",
+        "drag": "faites tourner le globe"
+      },
+      "copy": "copier",
+      "copied": "copié",
+      "open": "lignes ouvertes",
+      "localTime": "{{time}} heure locale",
+      "newTicket": "nouveau ticket d’escalade",
+      "topic": "De quoi s’agit-il ?",
+      "send": "Escalader à Ahmed",
+      "escalated": "Ticket {{id}} escaladé",
+      "another": "Ouvrir un autre ticket",
+      "topics": {
+        "job": "Offre d’emploi",
+        "internship": "Stage",
+        "question": "Question",
+        "other": "Autre"
+      }
+    },
+    "footer": {
+      "prompt": "ahmed@soc:~$ exit",
+      "terminal": "Appuyez sur ` pour ouvrir le terminal",
+      "openTerminal": "Ouvrir le terminal",
+      "sections": "Sections",
+      "reach": "Me joindre",
+      "local": "Nador · {{time}} heure locale",
+      "top": "Retour en haut"
+    },
+    "theme": {
+      "toLight": "Passer en mode clair",
+      "toDark": "Passer en mode sombre"
+    },
+    "boot": {
+      "label": "Démarrage de la console",
+      "init": "initialisation de la console SOC",
+      "cases": "{{count}} dossiers chargés",
+      "services": "{{count}} groupes de services actifs",
+      "queue": "badge analyste émis",
+      "online": "analyste en ligne",
+      "skip": "Appuyez sur une touche pour passer"
+    },
+    "intro": {
+      "scanning": "analyse de {{count}} événements",
+      "isolating": "isolement du signal",
+      "found": "signal trouvé · analyste en ligne",
+      "arriving": "connexion en cours",
+      "events": "événements",
+      "signal": "signal",
+      "noise": "bruit filtré",
+      "granted": "Accès autorisé",
+      "feedMatch": "analyste identifié",
+      "scan": "scan",
+      "locked": "cible verrouillée"
+    },
+    "badge": {
+      "label": "Badge d'accès analyste",
+      "analyst": "Analyste",
+      "roleValue": "Analyste SOC N1",
+      "role": "poste",
+      "base": "base",
+      "education": "formation",
+      "languages": "langues",
+      "status": "EN POSTE",
+      "flip": "Retourner le badge",
+      "flipBack": "Remettre le badge à l’endroit",
+      "back": "Badge, verso : outils et contact",
+      "toolkit": "outils clés",
+      "reach": "ligne directe",
+      "note": "Valable pour : surveillance · tri · escalade",
+      "hint": "bougez · cliquez pour retourner"
+    },
+    "interlude": {
+      "entering": "entrée secteur"
     }
   }
 }
